@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/gerar/Downloads/legal-directory_4.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Directory</title>
+<style>
+  @property --bdr{ syntax:'<angle>'; initial-value:0deg; inherits:false; }
+  :root{
+    --maroon:#7B1E2B; --maroon-bright:#C53A52; --maroon-deep:#4A0F18;
+    --plat:#ECEDEF; --plat-2:#C4C6CC; --plat-dim:#8A8D95;
+    --glass:rgba(255,255,255,.015); --panel:rgba(255,255,255,.026); --field:rgba(0,0,0,.32);
+    --glass-line:rgba(232,233,236,.13);
+    --white:#FFFFFF; --muted:rgba(255,255,255,.55); --muted-2:rgba(255,255,255,.36);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;min-height:100%}
+  /* pure charcoal gray — no maroon in the background */
+  body{
+    background:#26292E;
+    background:radial-gradient(135% 130% at 50% 0%, #2F3338 0%, #232529 60%, #1E2024 100%);
+    background-attachment:fixed;
+    color:var(--white); font-family:Georgia,'Times New Roman',Times,serif; font-weight:300;
+    font-size:14px; line-height:1.45; letter-spacing:.01em; min-height:100vh; overflow-x:hidden;
+  }
+  .stage{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:26px 20px 70px}
+
+  /* clear glass tablet; maroon lives only on the edges */
+  .tablet{position:relative;border-radius:var(--radius);padding:18px 20px 22px;background:var(--glass);
+    backdrop-filter:blur(16px) saturate(115%); -webkit-backdrop-filter:blur(16px) saturate(115%);
+    border:1px solid var(--glass-line);
+    box-shadow:0 30px 70px rgba(0,0,0,.55), 0 0 60px rgba(197,58,82,.18), inset 0 1px 0 rgba(255,255,255,.07)}
+  .tablet::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:4;
+    background:conic-gradient(from var(--bdr),transparent 0%,rgba(197,58,82,0) 7%,var(--maroon-bright) 12%,var(--plat) 16%,var(--maroon-bright) 20%,rgba(197,58,82,0) 27%,transparent 100%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:orbit 6.5s linear infinite}
+  @keyframes orbit{to{--bdr:360deg}}
+  .tablet::after{content:'';position:absolute;inset:0;border-radius:inherit;border:1px solid rgba(232,233,236,.09);pointer-events:none;z-index:3}
+  .corner{position:absolute;width:20px;height:20px;z-index:4;pointer-events:none;animation:cpulse 3.4s ease-in-out infinite}
+  .corner.tl{left:8px;top:8px;border-left:1.5px solid var(--maroon-bright);border-top:1.5px solid var(--plat);box-shadow:-2px -2px 8px rgba(197,58,82,.4)}
+  .corner.tr{right:8px;top:8px;border-right:1.5px solid var(--maroon-bright);border-top:1.5px solid var(--plat);box-shadow:2px -2px 8px rgba(197,58,82,.4)}
+  .corner.bl{left:8px;bottom:8px;border-left:1.5px solid var(--maroon-bright);border-bottom:1.5px solid var(--plat);box-shadow:-2px 2px 8px rgba(197,58,82,.4)}
+  .corner.br{right:8px;bottom:8px;border-right:1.5px solid var(--maroon-bright);border-bottom:1.5px solid var(--plat);box-shadow:2px 2px 8px rgba(197,58,82,.4)}
+  @keyframes cpulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+  .led-bar{position:relative;height:2px;border-radius:2px;margin:2px 2px 16px;overflow:hidden;background:linear-gradient(90deg,transparent,rgba(197,58,82,.5),rgba(232,233,236,.55),rgba(197,58,82,.5),transparent)}
+  .led-bar::before,.led-bar::after{content:'';position:absolute;top:0;width:36%;height:100%}
+  .led-bar::after{left:-40%;background:linear-gradient(90deg,transparent,var(--plat),transparent);filter:drop-shadow(0 0 6px var(--plat));animation:sweep 4.2s linear infinite}
+  .led-bar::before{left:-40%;background:linear-gradient(90deg,transparent,var(--maroon-bright),transparent);filter:drop-shadow(0 0 6px var(--maroon-bright));animation:sweep 4.2s linear 2.1s infinite}
+  @keyframes sweep{to{left:120%}}
+
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .emblem{width:34px;height:38px;flex:none;filter:drop-shadow(0 0 7px rgba(197,58,82,.45))}
+  .titleblock{margin-right:auto;min-width:150px}
+  .titleblock h1{margin:0;font-weight:300;font-size:18px;letter-spacing:.2em;color:var(--white);text-shadow:0 0 14px rgba(232,233,236,.22)}
+  .titleblock p{margin:1px 0 0;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--plat-dim)}
+  .head-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+
+  /* platinum metallic buttons */
+  button{font-family:inherit;font-weight:400;cursor:pointer;border-radius:8px;font-size:12.5px;letter-spacing:.03em;padding:7px 13px;transition:.14s ease;
+    color:#1b1d21;border:1px solid rgba(255,255,255,.5);
+    background:linear-gradient(180deg,#F5F6F8 0%,#DCDEE2 47%,#C2C4CB 54%,#D4D7DD 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.4);
+    text-shadow:0 1px 0 rgba(255,255,255,.5)}
+  button:hover:not(:disabled){filter:brightness(1.05);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), inset 0 -2px 3px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.4), 0 0 12px rgba(197,58,82,.45)}
+  button:active:not(:disabled){filter:brightness(.97);box-shadow:inset 0 2px 4px rgba(0,0,0,.3)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .btn-maroon{background:linear-gradient(180deg,#FBFCFD 0%,#E2E4E8 46%,#C7C9D0 54%,#DADDE2 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -2px 3px rgba(0,0,0,.16), 0 2px 7px rgba(0,0,0,.42), 0 0 10px rgba(197,58,82,.3)}
+  .btn-danger{color:#7B1E2B;background:linear-gradient(180deg,#EFEBEC 0%,#CFC8CA 48%,#B7AFB1 54%,#CBC4C6 100%);text-shadow:0 1px 0 rgba(255,255,255,.45)}
+  .btn-sm{padding:6px 11px;font-size:12px}
+  .ico{width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;color:#26282d;
+    background:linear-gradient(180deg,#E6E8EC,#BCBEC5);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 4px rgba(0,0,0,.35)}
+  .conn .cdot{font-size:9px;margin-right:5px;vertical-align:middle}
+
+  /* AI bar */
+  .aibar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 2px 6px;padding:10px 12px;border-radius:11px;position:relative;overflow:hidden;
+    background:var(--panel);border:1px solid var(--glass-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .aibar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--maroon-bright),transparent);box-shadow:0 0 12px rgba(197,58,82,.5)}
+  .aibar.working::after{content:'';position:absolute;inset:0 auto 0 0;height:100%;width:42%;background:linear-gradient(90deg,transparent,rgba(197,58,82,.26),transparent);animation:scanbar 1.05s linear infinite;pointer-events:none}
+  @keyframes scanbar{from{transform:translateX(-110%)}to{transform:translateX(330%)}}
+  .ai-glyph{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.22em;color:var(--maroon-bright);text-shadow:0 0 9px rgba(197,58,82,.6);white-space:nowrap}
+  .ai-glyph b{font-size:15px;line-height:1}
+  .ai-firm{display:flex;gap:7px;flex:1 1 300px;min-width:220px}
+  .ai-firm input{flex:1;background:var(--field);border:1px solid var(--glass-line);border-radius:9px;color:#fff;font-family:inherit;font-weight:300;padding:8px 11px;font-size:13.5px;letter-spacing:.02em}
+  .ai-firm input::placeholder{color:var(--muted-2)}
+  .ai-firm input:focus{outline:none;border-color:var(--maroon-bright);box-shadow:0 0 0 3px rgba(197,58,82,.18)}
+  .ai-sep{width:1px;height:24px;background:var(--glass-line)}
+  .ai-status{min-height:15px;margin:0 4px 14px;font-size:12px;color:var(--plat-2);letter-spacing:.03em;display:flex;align-items:center;gap:8px}
+  .ai-status.err{color:#F0B9C0}.ai-status.ok{color:#A7D6B0}
+  .spin{width:12px;height:12px;border:2px solid rgba(232,233,236,.25);border-top-color:var(--maroon-bright);border-radius:50%;animation:rot .7s linear infinite;flex:none}
+  @keyframes rot{to{transform:rotate(360deg)}}
+
+  /* control row: searchable dropdowns */
+  .controls{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:2px 0 4px}
+  .ctrl{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .ctrl>label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--plat-2)}
+  .loc-row{display:flex;gap:8px;align-items:stretch;min-width:0}
+  .seg{display:inline-flex;background:var(--field);border:1px solid var(--glass-line);border-radius:10px;padding:2px;flex:none}
+  .seg button{background:transparent;border:none;color:var(--muted);padding:7px 13px;border-radius:8px;box-shadow:none;text-shadow:none;font-size:12.5px;letter-spacing:.04em}
+  .seg button:hover:not(.active){color:#fff;filter:none;box-shadow:none}
+  .seg button.active{background:linear-gradient(180deg,#E6E8EC,#BCBEC5);color:#1b1d21;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 3px rgba(0,0,0,.3);text-shadow:0 1px 0 rgba(255,255,255,.5)}
+
+  .combo{position:relative;min-width:0;flex:1}
+  .combo-trigger{display:flex;align-items:center;gap:8px;width:100%;background:var(--field);border:1px solid var(--glass-line);border-radius:10px;padding:9px 12px;cursor:pointer;transition:.14s ease}
+  .combo-trigger:hover{border-color:rgba(232,233,236,.26)}
+  .combo.open .combo-trigger{border-color:var(--maroon-bright);box-shadow:0 0 0 3px rgba(197,58,82,.18)}
+  .ct-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:14px}
+  .ct-label.placeholder{color:var(--muted-2)}
+  .caret{color:var(--plat-2);font-size:11px;flex:none;transition:.16s ease}
+  .combo.open .caret{transform:rotate(180deg);color:var(--maroon-bright)}
+  .combo-panel{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;border-radius:11px;display:none;overflow:hidden;
+    background:linear-gradient(180deg,rgba(40,43,48,.98),rgba(28,31,35,.98));backdrop-filter:blur(16px);
+    border:1px solid var(--glass-line);box-shadow:0 24px 54px rgba(0,0,0,.6),0 0 26px rgba(197,58,82,.1)}
+  .combo.open .combo-panel{display:block}
+  .combo-search{padding:8px;border-bottom:1px solid var(--glass-line)}
+  .combo-search input{width:100%;background:var(--field);border:1px solid var(--glass-line);border-radius:8px;color:#fff;font-family:inherit;font-weight:300;padding:8px 11px 8px 30px;font-size:13px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238A8D95' stroke-width='1.7'><circle cx='11' cy='11' r='7'/><path d='M21 21l-4.3-4.3'/></svg>");background-repeat:no-repeat;background-position:9px center}
+  .combo-search input:focus{outline:none;border-color:var(--maroon-bright)}
+  .combo-list{max-height:248px;overflow-y:auto;padding:5px}
+  .combo-opt{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:.1s ease}
+  .combo-opt:hover{background:rgba(255,255,255,.06)}
+  .combo-opt.sel{background:rgba(255,255,255,.08);box-shadow:inset 2px 0 0 var(--maroon-bright),0 0 12px rgba(197,58,82,.16)}
+  .co-label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:13.5px}
+  .co-sub{font-size:10.5px;color:var(--muted-2);flex:none}
+  .combo-empty{padding:14px 12px;text-align:center;color:var(--muted-2);font-size:12px}
+  .combo-add{margin-bottom:4px;border:1px dashed rgba(197,58,82,.4);background:rgba(197,58,82,.06)}
+  .combo-add:hover{background:rgba(197,58,82,.14);border-color:var(--maroon-bright)}
+  .combo-add .co-label{color:var(--maroon-bright);letter-spacing:.04em}
+
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-thumb{background:rgba(232,233,236,.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  .avatar{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background-size:cover;background-position:center;flex:none;font-family:Georgia,serif;font-weight:300;color:#fff;border:1px solid rgba(232,233,236,.3);box-shadow:0 0 9px rgba(0,0,0,.3);overflow:hidden}
+  .avatar.ph{background:radial-gradient(circle at 32% 26%,color-mix(in srgb,var(--ac,#7B1E2B) 50%,#2c2f35),#1c1f23)}
+  .avatar.sm{width:28px;height:28px;font-size:11px}
+  .avatar.xl{width:58px;height:58px;font-size:21px}
+
+  /* lower area: people list + cards */
+  .lower{display:grid;grid-template-columns:minmax(240px,330px) 1fr;gap:13px;margin-top:12px;align-items:start}
+  .lower.single{grid-template-columns:1fr}
+  .lower.single #contactCard{display:none}
+  .prompt{border:1px dashed var(--glass-line);border-radius:12px;padding:30px 18px;text-align:center;color:var(--muted-2);letter-spacing:.04em;background:rgba(255,255,255,.012);font-size:13px}
+  .prompt b{color:var(--plat-2);font-weight:300}
+
+  .panel{border:1px solid var(--glass-line);border-radius:12px;background:var(--panel);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);display:flex;flex-direction:column;max-height:560px}
+  .panel-head{display:flex;align-items:center;gap:8px;padding:10px 12px 9px;border-bottom:1px solid var(--glass-line);position:relative}
+  .panel-head::after{content:'';position:absolute;left:12px;bottom:-1px;width:26px;height:1px;background:linear-gradient(90deg,var(--maroon-bright),transparent)}
+  .ph-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;letter-spacing:.05em;color:#fff}
+  .ph-n{font-size:10.5px;color:var(--muted-2);flex:none}
+  .panel-search{padding:8px;border-bottom:1px solid var(--glass-line)}
+  .panel-search input{width:100%;background:var(--field);border:1px solid var(--glass-line);border-radius:8px;color:#fff;font-family:inherit;font-weight:300;padding:8px 11px;font-size:13px}
+  .panel-search input:focus{outline:none;border-color:var(--maroon-bright)}
+  .panel-list{overflow-y:auto;padding:5px;flex:1}
+  .prow{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;transition:.1s ease}
+  .prow:hover{background:rgba(255,255,255,.05)}
+  .prow.sel{background:rgba(255,255,255,.08);box-shadow:inset 2px 0 0 var(--maroon-bright),0 0 12px rgba(197,58,82,.16)}
+  .prow .it-name{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-size:13.5px}
+  .prow .it-sub{font-size:10.5px;color:var(--muted-2)}
+  .led{width:6px;height:6px;border-radius:50%;flex:none;background:var(--maroon-bright);box-shadow:0 0 8px var(--maroon-bright);animation:pulseM 2.3s ease-in-out infinite}
+  @keyframes pulseM{0%,100%{opacity:.45;box-shadow:0 0 4px var(--maroon-bright)}50%{opacity:1;box-shadow:0 0 11px var(--maroon-bright)}}
+  .empty-list{padding:22px 12px;text-align:center;color:var(--muted-2);font-size:12.5px}
+
+  .card{border:1px solid var(--glass-line);border-radius:12px;background:var(--panel);padding:15px 17px;position:relative;overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--maroon-bright),transparent);box-shadow:0 0 13px rgba(197,58,82,.45)}
+  #locCard{margin-top:12px}
+  .d-empty{color:var(--muted-2);text-align:center;padding:14px;letter-spacing:.04em}
+  .d-top{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+  .loc-ico{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--plat);background:rgba(255,255,255,.04);border:1px solid var(--glass-line);flex:none}
+  .d-id{min-width:0}
+  .d-name{font-size:19px;font-weight:300;color:#fff;letter-spacing:.03em;text-shadow:0 0 12px rgba(232,233,236,.2)}
+  .d-title{color:var(--muted);font-size:13px;margin-top:1px}
+  .d-actions{margin-left:auto;display:flex;gap:7px}
+  .d-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:11px 22px;margin-top:14px}
+  .d-field .k{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--plat-dim);margin-bottom:2px}
+  .d-field .v{color:#fff;font-size:14px;word-break:break-word}
+  .d-field .v a{color:var(--maroon-bright);text-decoration:none;border-bottom:1px solid rgba(197,58,82,.4)}
+  .d-field .v a:hover{color:#fff}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:300;padding:3px 10px;border-radius:20px;letter-spacing:.04em;background:color-mix(in srgb,var(--rc) 16%,transparent);color:#fff;border:1px solid color-mix(in srgb,var(--rc) 42%,transparent);white-space:nowrap}
+  .badge .dot-badge{width:7px;height:7px;border-radius:50%;flex:none;color:var(--rc);box-shadow:0 0 6px currentColor;background:currentColor}
+
+  .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .edit-grid .full{grid-column:1/-1}
+  .edit-grid .ff{display:flex;flex-direction:column;gap:5px}
+  .edit-grid label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--plat-dim)}
+  .edit-grid input,.edit-grid select,.edit-grid textarea{background:var(--field);border:1px solid var(--glass-line);border-radius:9px;color:#fff;font-family:inherit;font-weight:300;padding:9px 11px;font-size:13.5px;width:100%}
+  .edit-grid input:focus,.edit-grid select:focus,.edit-grid textarea:focus{outline:none;border-color:var(--maroon-bright);box-shadow:0 0 0 3px rgba(197,58,82,.18)}
+  .edit-grid textarea{resize:vertical;min-height:54px}
+  .edit-grid select option{background:#22252a}
+  .edit-acts{display:flex;gap:8px;margin-top:13px}
+
+  /* Modals */
+  .overlay{position:fixed;inset:0;background:rgba(8,9,12,.72);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:38px 16px;z-index:60;overflow-y:auto}
+  .overlay.open{display:flex}
+  .modal{position:relative;width:100%;max-width:560px;margin:auto;border-radius:16px;background:linear-gradient(180deg,rgba(38,41,46,.95),rgba(26,29,33,.97));backdrop-filter:blur(16px);border:1px solid var(--glass-line);box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 50px rgba(197,58,82,.1),inset 0 1px 0 rgba(255,255,255,.07)}
+  .modal.wide{max-width:760px}
+  .modal::before{content:'';position:absolute;left:18px;right:18px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--maroon-bright),var(--plat),var(--maroon-bright),transparent)}
+  .modal-head{display:flex;align-items:center;gap:10px;padding:16px 20px 12px;border-bottom:1px solid var(--glass-line)}
+  .modal-head h2{margin:0;font-weight:300;font-size:17px;letter-spacing:.1em;color:#fff}
+  .modal-head .x{margin-left:auto}
+  .modal-body{padding:16px 20px;max-height:66vh;overflow-y:auto}
+  .modal-foot{display:flex;gap:9px;align-items:center;padding:14px 20px;border-top:1px solid var(--glass-line)}
+  .modal-foot .spacer{flex:1}
+
+  .photo-well{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--glass-line)}
+  .photo-acts{display:flex;flex-direction:column;gap:6px}
+  .photo-note{font-size:10.5px;color:var(--muted-2)}
+  .avatar.xxl{width:60px;height:60px;font-size:22px}
+
+  .fgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  .fgrid .full{grid-column:1/-1}
+  .ff{display:flex;flex-direction:column;gap:5px}
+  .ff label{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--plat-dim)}
+  .ff input,.ff textarea,.ff select{background:var(--field);border:1px solid var(--glass-line);border-radius:9px;color:#fff;font-family:inherit;font-weight:300;padding:9px 11px;font-size:13.5px;letter-spacing:.02em;width:100%}
+  .ff input:focus,.ff textarea:focus,.ff select:focus{outline:none;border-color:var(--maroon-bright);box-shadow:0 0 0 3px rgba(197,58,82,.18)}
+  .ff textarea{resize:vertical;min-height:60px}
+  .ff select option{background:#22252a}
+  .hint{font-size:11px;color:var(--maroon-bright);letter-spacing:.02em}
+  .req{color:var(--maroon-bright)}
+
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--glass-line);margin-bottom:14px}
+  .tab{background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted-2);padding:8px 12px;font-size:12.5px;border-radius:0;box-shadow:none;text-shadow:none}
+  .tab:hover:not(:disabled){color:#fff;filter:none;box-shadow:none}
+  .tab.active{color:var(--plat);border-bottom-color:var(--maroon-bright)}
+  .manage-list{max-height:300px;overflow-y:auto;margin-top:9px;border:1px solid var(--glass-line);border-radius:10px}
+  .m-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--glass-line)}
+  .m-row:last-child{border-bottom:none}
+  .m-row .m-main{flex:1;min-width:0}
+  .m-row .m-name{color:#fff;font-size:13.5px}
+  .m-row .m-sub{font-size:11px;color:var(--muted-2);margin-top:1px}
+  .m-row .m-acts{display:flex;gap:6px}
+  .pill{display:inline-block;font-size:9.5px;padding:1px 7px;border-radius:20px;border:1px solid var(--glass-line);color:var(--plat-dim);margin-left:6px;letter-spacing:.04em}
+
+  .gmail-tools{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+  .gmail-tools input{flex:1;background:var(--field);border:1px solid var(--glass-line);border-radius:9px;color:#fff;font-family:inherit;font-weight:300;padding:8px 11px;font-size:13px}
+  .gmail-tools input:focus{outline:none;border-color:var(--maroon-bright)}
+  .gmail-tools .gc{font-size:11px;color:var(--muted-2);white-space:nowrap}
+  .g-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--glass-line);cursor:pointer}
+  .g-row:last-child{border-bottom:none}
+  .g-row:hover{background:rgba(255,255,255,.04)}
+  .g-row input[type=checkbox]{width:16px;height:16px;accent-color:var(--maroon);flex:none}
+  .g-row .g-main{flex:1;min-width:0}
+  .g-row .g-name{color:#fff;font-size:13.5px}
+  .g-row .g-email{font-size:11px;color:var(--muted-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .g-row.dup{opacity:.5}
+  .g-tag{font-size:9.5px;color:var(--plat-dim);border:1px solid var(--glass-line);padding:1px 7px;border-radius:20px;white-space:nowrap}
+
+  .setting-note{font-size:12px;color:var(--muted);line-height:1.6;letter-spacing:.02em}
+  .setting-note b{color:var(--plat-2);font-weight:300}
+  .steps{font-size:12px;color:var(--muted);line-height:1.7;margin:6px 0 0;padding-left:17px}
+  .steps b{color:var(--plat-2);font-weight:300}
+  .steps code{background:rgba(255,255,255,.06);border:1px solid var(--glass-line);border-radius:5px;padding:1px 5px;font-family:ui-monospace,monospace;font-size:11px;color:#dfe2e8}
+  details summary{outline:none}
+
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:linear-gradient(180deg,rgba(42,45,51,.96),rgba(28,30,34,.96));border:1px solid var(--glass-line);color:#fff;padding:11px 18px;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.5),0 0 16px rgba(197,58,82,.12);opacity:0;transition:.25s ease;z-index:90;font-size:13px;letter-spacing:.03em;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:820px){.controls{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.edit-grid{grid-template-columns:1fr}}
+  @media (max-width:760px){.lower{grid-template-columns:1fr}}
+  @media (max-width:520px){.titleblock p{display:none}}
+  @media (prefers-reduced-motion:reduce){.tablet::before,.led-bar::after,.led-bar::before,.led,.corner,.aibar.working::after,.spin{animation:none}}
+  :focus-visible{outline:2px solid var(--maroon-bright);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="tablet">
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <header>
+      <svg class="emblem" viewBox="0 0 100 110" aria-hidden="true">
+        <path d="M50 4 L92 20 V58 C92 84 73 100 50 106 C27 100 8 84 8 58 V20 Z" fill="rgba(255,255,255,.03)" stroke="#ECEDEF" stroke-width="2.5"></path>
+        <path d="M50 4 L92 20 V58 C92 84 73 100 50 106 C27 100 8 84 8 58 V20 Z" fill="none" stroke="rgba(197,58,82,.5)" stroke-width="6"></path>
+        <g stroke="#ECEDEF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="50" y1="40" x2="50" y2="80"></line>
+          <line x1="33" y1="47" x2="67" y2="47"></line>
+          <line x1="42" y1="84" x2="58" y2="84"></line>
+          <line x1="33" y1="47" x2="27" y2="61"></line><line x1="33" y1="47" x2="39" y2="61"></line>
+          <path d="M25 61 Q33 71 41 61"></path>
+          <line x1="67" y1="47" x2="61" y2="61"></line><line x1="67" y1="47" x2="73" y2="61"></line>
+          <path d="M59 61 Q67 71 75 61"></path>
+        </g>
+        <circle cx="50" cy="40" r="3.4" fill="#ECEDEF"></circle>
+      </svg>
+      <div class="titleblock"><h1>LEGAL DIRECTORY</h1></div>
+      <div class="head-actions">
+        <button class="btn-sm conn" id="connectBtn"><span class="cdot" style="color:#9AA0A8">●</span>Connect</button>
+        <button class="btn-sm" id="manageBtn">Manage</button>
+        <button class="btn-sm" id="exportBtn">Export</button>
+        <button class="btn-sm" id="importBtn">Import</button>
+        <button class="btn-maroon btn-sm" id="addBtn">+ Add</button>
+      </div>
+    </header>
+    <div class="led-bar"></div>
+
+    <div class="aibar" id="aibar">
+      <span class="ai-glyph"><b>✦</b> AI</span>
+      <div class="ai-firm">
+        <input id="firmInput" type="text" placeholder="Type a law firm or office to pull its team…" autocomplete="off">
+        <button class="btn-maroon btn-sm" id="firmBtn">Pull org</button>
+      </div>
+      <div class="ai-sep"></div>
+      <button class="btn-sm" id="gmailBtn">✉ Check Gmail</button>
+    </div>
+    <div class="ai-status" id="aiStatus"></div>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label>Organization</label>
+        <div class="combo" id="orgCombo">
+    <div class="combo-trigger"><span class="ct-label placeholder">Choose an organization</span><span class="caret">▾</span></div>
+    <div class="combo-panel">
+      <div class="combo-search"><input type="text" placeholder="Search organizations…" autocomplete="off"></div>
+      <div class="combo-list"></div>
+    </div></div>
+      </div>
+      <div class="ctrl">
+        <label>Location</label>
+        <div class="loc-row">
+          <div class="seg" id="locSeg">
+            <button data-loc="city" class="active">City</button>
+            <button data-loc="county">County</button>
+          </div>
+          <div class="combo" id="locCombo">
+    <div class="combo-trigger"><span class="ct-label placeholder">Choose a city</span><span class="caret">▾</span></div>
+    <div class="combo-panel">
+      <div class="combo-search"><input type="text" placeholder="Search…" autocomplete="off"></div>
+      <div class="combo-list"></div>
+    </div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="locCard" style="display:none"></div>
+
+    <div class="lower single" id="lower">
+      <div id="peopleCol"><div class="prompt">Choose an <b>organization</b> above; or pick a city or county to see who prosecutes there.</div></div>
+      <div class="card" id="contactCard" style="display: none;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Connect modal -->
+<div class="overlay" id="connectOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2>Connect</h2><button class="ico x" data-close="connectOverlay" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <p class="setting-note">Connect once to sync your directory across every device and power the AI. Your API key lives in the Worker; you never paste it here.</p>
+      <div class="fgrid" style="margin-top:12px">
+        <div class="ff full"><label>Worker URL</label><input id="c_url" type="text" placeholder="https://legal-directory.your-subdomain.workers.dev" autocomplete="off"></div>
+        <div class="ff full"><label>Access passphrase — optional</label><input id="c_token" type="password" placeholder="Only if your Worker uses one" autocomplete="off"></div>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <button class="btn-maroon btn-sm" id="connectGo">Connect</button>
+        <button class="btn-sm" id="connectDisc">Disconnect</button>
+        <span class="setting-note" id="connectMsg" style="font-size:11.5px"></span>
+      </div>
+      <details style="margin-top:16px">
+        <summary class="setting-note" style="cursor:pointer;color:var(--plat-2)">Set up Cloudflare (one time)</summary>
+        <p class="setting-note" style="margin-top:8px">Use the <code>legal-directory-worker.js</code> file delivered with this app.</p>
+        <ol class="steps">
+          <li><b>Worker:</b> Cloudflare → <b>Workers &amp; Pages</b> → <b>Create</b> → <b>Worker</b> → name it, <b>Deploy</b>, then <b>Edit code</b> → paste all of <code>legal-directory-worker.js</code> → <b>Deploy</b>.</li>
+          <li><b>Key:</b> Worker → <b>Settings</b> → <b>Variables and Secrets</b> → add Secret <code>ANTHROPIC_API_KEY</code> = your key. (Optional Secret <code>ACCESS_TOKEN</code> = a passphrase to lock the Worker.)</li>
+          <li>Enable <b>Web Search</b> in your Anthropic Console, or org lookup errors.</li>
+          <li>Copy the Worker URL (<code>*.workers.dev</code>) into the box above and <b>Connect</b>. That is enough for AI. <span class="cdot" style="color:#7FB58A">●</span> <b>AI on</b> means it is working.</li>
+          <li><b>Optional, cross-device data sync:</b> <b>Storage &amp; Databases</b> → <b>KV</b> → create a namespace. Worker → <b>Settings</b> → <b>Bindings</b> → add KV, variable name <code>DIRECTORY_KV</code> → redeploy. Status then reads <b>Synced</b>.</li>
+          <li><b>Zero setup on new devices:</b> put the URL in the <code>DEFAULT_WORKER</code> line near the top of this file and host the file on Cloudflare Pages.</li>
+        </ol>
+      </details>
+      <p class="setting-note" style="margin-top:14px;font-size:11.5px"><b>Check Gmail</b> reads your inbox through your Gmail connection inside Claude.ai; it is not powered by the Worker key. Standalone inbox access needs a separate Google sign-in.</p>
+    </div>
+    <div class="modal-foot"><div class="spacer"></div><button class="btn-sm" data-close="connectOverlay">Close</button></div>
+  </div>
+</div>
+
+<!-- Contact modal -->
+<div class="overlay" id="contactOverlay">
+  <div class="modal">
+    <div class="modal-head"><h2 id="contactTitle">Add contact</h2><button class="ico x" data-close="contactOverlay" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <div class="photo-well">
+        <span class="avatar xxl ph" id="photoPreview" style="--ac:#7B1E2B"></span>
+        <div class="photo-acts">
+          <button class="btn-sm" id="photoBtn" type="button">Add photo</button>
+          <button class="btn-sm" id="photoRemove" type="button" style="display:none">Remove photo</button>
+          <div class="photo-note">Square crop, kept small, stored with the contact.</div>
+        </div>
+      </div>
+      <div class="fgrid">
+        <div class="ff full"><label>Name <span class="req">*</span></label><input id="f_name" type="text" placeholder="Full name"></div>
+        <div class="ff"><label>Role</label><select id="f_role"><option value="Defense Attorney">Defense Attorney</option><option value="Prosecutor">Prosecutor</option><option value="Judge">Judge</option><option value="Law Clerk">Law Clerk</option><option value="Paralegal">Paralegal</option><option value="Legal Staff">Legal Staff</option><option value="Investigator">Investigator</option><option value="Court Staff">Court Staff</option><option value="Colleague">Colleague</option><option value="Expert / Witness">Expert / Witness</option><option value="Other">Other</option></select></div>
+        <div class="ff"><label>Title / position</label><input id="f_title" type="text" placeholder="e.g. Assistant County Attorney"></div>
+        <div class="ff" id="prosTypeWrap" style="display:none"><label>Prosecutor type</label><select id="f_prosType"><option value="">— select —</option><option value="City">City Prosecutor</option><option value="County">County Prosecutor</option></select></div>
+        <div class="ff full"><label>Organization</label><select id="f_org"><option value="">— none —</option><option value="org_aca">Anoka County Attorney's Office</option><option value="org_dca">Dakota County Attorney's Office</option><option value="org_gm">Gerald Miller P.A.</option><option value="org_hca">Hennepin County Attorney's Office</option><option value="org_hcdc">Hennepin County District Court</option><option value="org_mpls">Minneapolis City Attorney's Office</option><option value="org_rca">Ramsey County Attorney's Office</option><option value="org_rcdc">Ramsey County District Court</option><option value="org_stp">St. Paul City Attorney's Office</option><option value="org_wca">Washington County Attorney's Office</option></select></div>
+        <div class="ff" id="cityWrap"><label>City</label><input id="f_city" type="text" list="cityList" placeholder="e.g. Minneapolis"></div>
+        <div class="ff" id="countyWrap"><label>County</label><select id="f_county"><option value="">— none —</option><option value="Aitkin">Aitkin (9th)</option><option value="Anoka">Anoka (10th)</option><option value="Becker">Becker (7th)</option><option value="Beltrami">Beltrami (9th)</option><option value="Benton">Benton (7th)</option><option value="Big Stone">Big Stone (8th)</option><option value="Blue Earth">Blue Earth (5th)</option><option value="Brown">Brown (5th)</option><option value="Carlton">Carlton (6th)</option><option value="Carver">Carver (1st)</option><option value="Cass">Cass (9th)</option><option value="Chippewa">Chippewa (8th)</option><option value="Chisago">Chisago (10th)</option><option value="Clay">Clay (7th)</option><option value="Clearwater">Clearwater (9th)</option><option value="Cook">Cook (6th)</option><option value="Cottonwood">Cottonwood (5th)</option><option value="Crow Wing">Crow Wing (9th)</option><option value="Dakota">Dakota (1st)</option><option value="Dodge">Dodge (3rd)</option><option value="Douglas">Douglas (7th)</option><option value="Faribault">Faribault (5th)</option><option value="Fillmore">Fillmore (3rd)</option><option value="Freeborn">Freeborn (3rd)</option><option value="Goodhue">Goodhue (1st)</option><option value="Grant">Grant (8th)</option><option value="Hennepin">Hennepin (4th)</option><option value="Houston">Houston (3rd)</option><option value="Hubbard">Hubbard (9th)</option><option value="Isanti">Isanti (10th)</option><option value="Itasca">Itasca (9th)</option><option value="Jackson">Jackson (5th)</option><option value="Kanabec">Kanabec (10th)</option><option value="Kandiyohi">Kandiyohi (8th)</option><option value="Kittson">Kittson (9th)</option><option value="Koochiching">Koochiching (9th)</option><option value="Lac qui Parle">Lac qui Parle (8th)</option><option value="Lake">Lake (6th)</option><option value="Lake of the Woods">Lake of the Woods (9th)</option><option value="Le Sueur">Le Sueur (1st)</option><option value="Lincoln">Lincoln (5th)</option><option value="Lyon">Lyon (5th)</option><option value="Mahnomen">Mahnomen (9th)</option><option value="Marshall">Marshall (9th)</option><option value="Martin">Martin (5th)</option><option value="McLeod">McLeod (1st)</option><option value="Meeker">Meeker (8th)</option><option value="Mille Lacs">Mille Lacs (7th)</option><option value="Morrison">Morrison (7th)</option><option value="Mower">Mower (3rd)</option><option value="Murray">Murray (5th)</option><option value="Nicollet">Nicollet (5th)</option><option value="Nobles">Nobles (5th)</option><option value="Norman">Norman (9th)</option><option value="Olmsted">Olmsted (3rd)</option><option value="Otter Tail">Otter Tail (7th)</option><option value="Pennington">Pennington (9th)</option><option value="Pine">Pine (10th)</option><option value="Pipestone">Pipestone (5th)</option><option value="Polk">Polk (9th)</option><option value="Pope">Pope (8th)</option><option value="Ramsey">Ramsey (2nd)</option><option value="Red Lake">Red Lake (9th)</option><option value="Redwood">Redwood (5th)</option><option value="Renville">Renville (8th)</option><option value="Rice">Rice (3rd)</option><option value="Rock">Rock (5th)</option><option value="Roseau">Roseau (9th)</option><option value="Scott">Scott (1st)</option><option value="Sherburne">Sherburne (10th)</option><option value="Sibley">Sibley (1st)</option><option value="St. Louis">St. Louis (6th)</option><option value="Stearns">Stearns (7th)</option><option value="Steele">Steele (3rd)</option><option value="Stevens">Stevens (8th)</option><option value="Swift">Swift (8th)</option><option value="Todd">Todd (7th)</option><option value="Traverse">Traverse (8th)</option><option value="Wabasha">Wabasha (3rd)</option><option value="Wadena">Wadena (7th)</option><option value="Waseca">Waseca (3rd)</option><option value="Washington">Washington (10th)</option><option value="Watonwan">Watonwan (5th)</option><option value="Wilkin">Wilkin (8th)</option><option value="Winona">Winona (3rd)</option><option value="Wright">Wright (10th)</option><option value="Yellow Medicine">Yellow Medicine (8th)</option></select></div>
+        <div class="ff"><label>Judicial district</label><select id="f_district"><option value="">Auto (from county)</option><option value="1st">1st District</option><option value="2nd">2nd District</option><option value="3rd">3rd District</option><option value="4th">4th District</option><option value="5th">5th District</option><option value="6th">6th District</option><option value="7th">7th District</option><option value="8th">8th District</option><option value="9th">9th District</option><option value="10th">10th District</option></select><span class="hint" id="districtHint"></span></div>
+        <div class="ff"><label>Phone</label><input id="f_phone" type="tel" placeholder="(612) 555-0100"></div>
+        <div class="ff full"><label>Email</label><input id="f_email" type="email" placeholder="name@firm.com"></div>
+        <div class="ff full"><label>Notes</label><textarea id="f_notes" placeholder="Cases, scheduling clerk, preferences…"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-danger btn-sm" id="deleteContactBtn" style="display:none">Delete</button>
+      <div class="spacer"></div>
+      <button class="btn-sm" data-close="contactOverlay">Cancel</button>
+      <button class="btn-maroon btn-sm" id="saveContactBtn">Save contact</button>
+    </div>
+  </div>
+</div>
+
+<!-- Manage modal -->
+<div class="overlay" id="manageOverlay">
+  <div class="modal wide">
+    <div class="modal-head"><h2>Manage organizations &amp; places</h2><button class="ico x" data-close="manageOverlay" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <div class="tabs">
+        <button class="tab active" data-tab="orgs">Organizations</button>
+        <button class="tab" data-tab="cities">Cities</button>
+        <button class="tab" data-tab="counties">Counties</button>
+      </div>
+      <div id="manageContent"></div>
+    </div>
+    <div class="modal-foot"><div class="spacer"></div><button class="btn-sm" data-close="manageOverlay">Done</button></div>
+  </div>
+</div>
+
+<!-- Gmail picker modal -->
+<div class="overlay" id="gmailOverlay">
+  <div class="modal wide">
+    <div class="modal-head"><h2>Add people from your inbox</h2><button class="ico x" data-close="gmailOverlay" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <div class="gmail-tools"><input id="gmailFilter" type="text" placeholder="Filter by name or email…" autocomplete="off"><span class="gc" id="gmailCount"></span></div>
+      <div class="manage-list" id="gmailList"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-sm" id="gmailSelAll">Select all new</button>
+      <div class="spacer"></div>
+      <button class="btn-sm" data-close="gmailOverlay">Cancel</button>
+      <button class="btn-maroon btn-sm" id="gmailAddBtn">Add selected</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="addCityOverlay">
+  <div class="modal" style="max-width:430px">
+    <div class="modal-head"><h2>Add a city</h2><button class="ico x" data-close="addCityOverlay" aria-label="Close">✕</button></div>
+    <div class="modal-body">
+      <div class="fgrid">
+        <div class="ff full"><label>City name <span class="req">*</span></label><input id="ac_name" type="text" placeholder="e.g. Edina" autocomplete="off"></div>
+        <div class="ff full"><label>County <span class="req">*</span></label><select id="ac_county"></select></div>
+      </div>
+      <div style="margin-top:9px;font-size:11.5px;color:var(--muted-2);letter-spacing:.02em">Pick the county this city sits in; it links the city to that county's judicial district. Courthouse and prosecutor's office can be filled on the card afterward.</div>
+      <div id="ac_msg" class="ai-status" style="margin:8px 0 0;min-height:0"></div>
+    </div>
+    <div class="modal-foot">
+      <div class="spacer"></div>
+      <button class="btn-sm" data-close="addCityOverlay">Cancel</button>
+      <button class="btn-maroon btn-sm" id="addCityGo">Add city</button>
+    </div>
+  </div>
+</div>
+
+<datalist id="cityList"><option value="Edina"></option><option value="Minneapolis"></option><option value="St. Paul"></option></datalist>
+<input type="file" id="fileInput" accept="application/json" style="display:none">
+<input type="file" id="photoInput" accept="image/*" style="display:none">
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Bake your Worker URL here for zero setup on every device.
+   e.g. const DEFAULT_WORKER = "https://legal-directory.you.workers.dev";
+   Leave "" to connect manually with the Connect button.
+   ============================================================ */
+const DEFAULT_WORKER = "";
+
+/* Claude model used for AI features. Valid options:
+   "claude-sonnet-4-6"  (default; fast and cost-effective)
+   "claude-opus-4-8"    (highest quality, higher cost)
+   "claude-haiku-4-5-20251001" (cheapest, lightest)   */
+const MODEL = "claude-opus-4-8";
+
+/* ---- Minnesota judicial districts (all 87 counties) ---- */
+const DISTRICT_COUNTIES = {
+  "1st":["Carver","Dakota","Goodhue","Le Sueur","McLeod","Scott","Sibley"],
+  "2nd":["Ramsey"],
+  "3rd":["Dodge","Fillmore","Freeborn","Houston","Mower","Olmsted","Rice","Steele","Wabasha","Waseca","Winona"],
+  "4th":["Hennepin"],
+  "5th":["Blue Earth","Brown","Cottonwood","Faribault","Jackson","Lincoln","Lyon","Martin","Murray","Nicollet","Nobles","Pipestone","Redwood","Rock","Watonwan"],
+  "6th":["Carlton","Cook","Lake","St. Louis"],
+  "7th":["Becker","Benton","Clay","Douglas","Mille Lacs","Morrison","Otter Tail","Stearns","Todd","Wadena"],
+  "8th":["Big Stone","Chippewa","Grant","Kandiyohi","Lac qui Parle","Meeker","Pope","Renville","Stevens","Swift","Traverse","Wilkin","Yellow Medicine"],
+  "9th":["Aitkin","Beltrami","Cass","Clearwater","Crow Wing","Hubbard","Itasca","Kittson","Koochiching","Lake of the Woods","Mahnomen","Marshall","Norman","Pennington","Polk","Red Lake","Roseau"],
+  "10th":["Anoka","Chisago","Isanti","Kanabec","Pine","Sherburne","Washington","Wright"]
+};
+const DISTRICTS = ["1st","2nd","3rd","4th","5th","6th","7th","8th","9th","10th"];
+const ROLES = ["Defense Attorney","Prosecutor","Judge","Law Clerk","Paralegal","Legal Staff","Investigator","Court Staff","Colleague","Expert / Witness","Other"];
+const ROLE_COLORS = {"Defense Attorney":"#D9A441","Prosecutor":"#C5566B","Judge":"#9AA6E0","Law Clerk":"#5FB3A8","Paralegal":"#A7B0BC","Legal Staff":"#A7B0BC","Investigator":"#C49A6C","Court Staff":"#A0B4C9","Colleague":"#7FB58A","Expert / Witness":"#D6A85A","Other":"#C8CDD6"};
+const ORG_TYPES = ["Defense Firm","County Attorney's Office","City Attorney's Office","District Court","Private Prosecution Firm","Law Enforcement","Government Agency","Other"];
+const GMAIL_MCP = {type:"url", url:"https://gmailmcp.googleapis.com/mcp/v1", name:"Gmail"};
+const COUNTY_SEED = {
+  "Hennepin":{courthouse:"Hennepin County Government Center, Minneapolis",prosecutingOrgId:"org_hca"},
+  "Ramsey":{courthouse:"Ramsey County Courthouse, St. Paul",prosecutingOrgId:"org_rca"},
+  "Anoka":{courthouse:"Anoka County Courthouse, Anoka",prosecutingOrgId:"org_aca"},
+  "Dakota":{courthouse:"Dakota County Judicial Center, Hastings",prosecutingOrgId:"org_dca"},
+  "Washington":{courthouse:"Washington County Courthouse, Stillwater",prosecutingOrgId:"org_wca"}
+};
+
+let state=null;
+const filters={orgId:null, locType:"city", locValue:null};
+const ui={selectedPersonId:null, personSearch:"", activeTab:"orgs", editingLoc:false};
+let editingContactId=null, editingPhoto="";
+let editingEntity={orgs:null,cities:null,counties:null};
+let gmailSenders=[];
+let conn={url:"",token:"",online:false};
+let saveTimer=null;
+let orgCombo=null, locCombo=null;
+
+const CACHE_KEY="mentis_data_v3";
+const CONN_KEY="mentis_conn_v1";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=p=>(p||"id")+"_"+Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const normName=s=>(s||"").toLowerCase().replace(/[.,]/g,"").replace(/\s+/g," ").trim();
+
+function countyToDistrict(name){
+  if(!name) return "";
+  for(const d of DISTRICTS){ if(DISTRICT_COUNTIES[d].includes(name)) return d; }
+  const c=(state&&state.counties||[]).find(x=>x.name===name); return c?c.district:"";
+}
+function initials(name){ const p=(name||"").trim().split(/\s+/).filter(Boolean); if(!p.length) return "?"; if(p.length===1) return p[0].slice(0,2).toUpperCase(); return (p[0][0]+p[p.length-1][0]).toUpperCase(); }
+function avatarHTML(c,cls){
+  if(c.photo) return `<span class="avatar ${cls}" style="background-image:url('${c.photo}')"></span>`;
+  return `<span class="avatar ${cls} ph" style="--ac:${ROLE_COLORS[c.role]||'#7B1E2B'}">${esc(initials(c.name))}</span>`;
+}
+const orgById=id=>(state.orgs||[]).find(o=>o.id===id);
+const orgName=id=>{const o=orgById(id);return o?o.name:"";};
+
+/* ---- Local cache (window.storage -> localStorage) ---- */
+const Local={
+  async get(key){
+    try{ if(window.storage&&window.storage.get){ const r=await window.storage.get(key); return (r&&r.value)?JSON.parse(r.value):null; } }catch(e){}
+    try{ const s=localStorage.getItem(key); return s?JSON.parse(s):null; }catch(e){}
+    return null;
+  },
+  async set(key,val){ const j=JSON.stringify(val);
+    try{ if(window.storage&&window.storage.set) await window.storage.set(key,j); }catch(e){}
+    try{ localStorage.setItem(key,j); }catch(e){}
+  }
+};
+
+/* ---- Connection ---- */
+function workerBase(){ return conn.url ? conn.url.replace(/\/+$/,"") : ""; }
+function authHeaders(){ return conn.token ? {"x-access-token":conn.token} : {}; }
+async function loadConn(){
+  const saved=(await Local.get(CONN_KEY))||{};
+  conn={ url: DEFAULT_WORKER || saved.url || "", token: saved.token || "", online:false, sync:true };
+}
+function saveConn(){ Local.set(CONN_KEY,{url:conn.url,token:conn.token}); }
+
+/* ---- Data load / save ---- */
+function dataBlob(){ return {contacts:state.contacts,orgs:state.orgs,cities:state.cities,counties:state.counties}; }
+async function loadData(){
+  const base=workerBase();
+  if(!base) return (await Local.get(CACHE_KEY))||seed();
+  try{
+    const res=await fetch(base+"/data",{headers:authHeaders()});
+    conn.online=true;                       // Worker responded
+    if(res.ok){
+      conn.sync=true;
+      const txt=await res.text(); let j={}; try{ j=JSON.parse(txt||"{}"); }catch(e){}
+      if(j&&Array.isArray(j.contacts)) return j;
+      const s=(await Local.get(CACHE_KEY))||seed(); await pushNow(s); return s;
+    }
+    conn.sync=false;                        // reachable, but no data store (KV not bound) — AI still works
+    return (await Local.get(CACHE_KEY))||seed();
+  }catch(e){
+    conn.online=false; conn.sync=false;     // Worker unreachable
+    return (await Local.get(CACHE_KEY))||seed();
+  }
+}
+async function pushNow(blob){
+  const base=workerBase(); if(!base||conn.sync===false) return;   // AI-only Worker: don't spam /data
+  try{ const res=await fetch(base+"/data",{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},authHeaders()),body:JSON.stringify(blob)});
+       if(res.ok){ conn.online=true; conn.sync=true; } else { conn.sync=false; } }
+  catch(e){ conn.online=false; }
+  renderConn();
+}
+function persist(){
+  Local.set(CACHE_KEY,dataBlob());
+  if(workerBase()){ clearTimeout(saveTimer); saveTimer=setTimeout(()=>pushNow(dataBlob()),700); }
+}
+
+/* ---- Seed ---- */
+function seedCounties(){
+  const a=[];
+  for(const d of DISTRICTS) for(const n of DISTRICT_COUNTIES[d]){
+    const s=COUNTY_SEED[n]||{};
+    a.push({name:n,district:d,courthouse:s.courthouse||"",prosecutingOrgId:s.prosecutingOrgId||"",notes:""});
+  }
+  a.sort((x,y)=>x.name.localeCompare(y.name)); return a;
+}
+function seed(){
+  const orgs=[
+    {id:"org_gm",name:"Gerald Miller P.A.",type:"Defense Firm",county:"Hennepin",cities:[],notes:"Your firm."},
+    {id:"org_hca",name:"Hennepin County Attorney's Office",type:"County Attorney's Office",county:"Hennepin",cities:[],notes:""},
+    {id:"org_mpls",name:"Minneapolis City Attorney's Office",type:"City Attorney's Office",county:"Hennepin",cities:["Minneapolis"],notes:""},
+    {id:"org_rca",name:"Ramsey County Attorney's Office",type:"County Attorney's Office",county:"Ramsey",cities:[],notes:""},
+    {id:"org_stp",name:"St. Paul City Attorney's Office",type:"City Attorney's Office",county:"Ramsey",cities:["St. Paul"],notes:""},
+    {id:"org_aca",name:"Anoka County Attorney's Office",type:"County Attorney's Office",county:"Anoka",cities:[],notes:""},
+    {id:"org_dca",name:"Dakota County Attorney's Office",type:"County Attorney's Office",county:"Dakota",cities:[],notes:""},
+    {id:"org_wca",name:"Washington County Attorney's Office",type:"County Attorney's Office",county:"Washington",cities:[],notes:""},
+    {id:"org_hcdc",name:"Hennepin County District Court",type:"District Court",county:"Hennepin",cities:[],notes:""},
+    {id:"org_rcdc",name:"Ramsey County District Court",type:"District Court",county:"Ramsey",cities:[],notes:""},
+    {id:"org_ex",name:"[Example] Suburban Prosecution LLP",type:"Private Prosecution Firm",county:"Hennepin",cities:["[Example City]"],notes:"Example: a private firm contracted to prosecute for a city. Edit or delete."}
+  ];
+  const c=(name,role,orgId,x={})=>Object.assign({id:uid("c"),name,role,orgId:orgId||"",title:"",city:"",county:"",districtOverride:"",phone:"",email:"",notes:"",photo:"",prosecutorType:""},x);
+  const contacts=[
+    c("Gerald Miller","Defense Attorney","org_gm",{title:"Founder",county:"Hennepin"}),
+    c("Gerry Mannion","Defense Attorney","org_gm",{title:"Attorney (you)",county:"Hennepin"}),
+    c("Kyle Dreger","Defense Attorney","org_gm",{county:"Hennepin"}),
+    c("Annaliese Barnes","Defense Attorney","org_gm",{county:"Hennepin"}),
+    c("Brodie Hacken","Defense Attorney","org_gm",{county:"Hennepin"}),
+    c("Paula Magadan","Legal Staff","org_gm",{title:"Legal Assistant",county:"Hennepin"}),
+    c("[Example] Hon. Jane Doe","Judge","org_hcdc",{county:"Hennepin",notes:"Example judge showing county to district auto-fill. Edit or delete."}),
+    c("[Example] A. Prosecutor","Prosecutor","org_mpls",{title:"Assistant City Attorney",prosecutorType:"City",city:"Minneapolis",notes:"Example showing the City/County prosecutor selector. Edit or delete."})
+  ];
+  const cities=[
+    {id:uid("city"),name:"Minneapolis",county:"Hennepin",courthouse:"Hennepin County Government Center, Minneapolis",prosecutingOrgId:"org_mpls",notes:"Misdemeanors prosecuted by the City Attorney; felonies by Hennepin County Attorney."},
+    {id:uid("city"),name:"St. Paul",county:"Ramsey",courthouse:"Ramsey County Courthouse, St. Paul",prosecutingOrgId:"org_stp",notes:""}
+  ];
+  return {contacts,orgs,cities,counties:seedCounties()};
+}
+
+/* ---- Init ---- */
+function normalizeState(){
+  state.contacts=(state.contacts||[]).map(c=>Object.assign({photo:"",prosecutorType:""},c));
+  state.orgs=state.orgs||[];
+  state.cities=(state.cities||[]).map(c=>Object.assign({courthouse:"",notes:"",prosecutingOrgId:""},c));
+  state.counties=(state.counties&&state.counties.length)?state.counties.map(c=>Object.assign({courthouse:"",prosecutingOrgId:"",notes:""},c)):seedCounties();
+}
+async function init(){
+  await loadConn();
+  state=await loadData();
+  normalizeState();
+  buildFormSelects(); bind(); buildCombos(); render(); renderConn();
+}
+function buildFormSelects(){
+  $("f_role").innerHTML=ROLES.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join("");
+  $("f_district").innerHTML='<option value="">Auto (from county)</option>'+DISTRICTS.map(d=>`<option value="${d}">${d} District</option>`).join("");
+  rebuildCountySelect(); refreshFormLists();
+}
+function rebuildCountySelect(){
+  $("f_county").innerHTML='<option value="">— none —</option>'+[...state.counties].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.name)} (${c.district})</option>`).join("");
+}
+function refreshFormLists(){
+  const cn=[...new Set((state.cities||[]).map(c=>c.name))].sort();
+  $("cityList").innerHTML=cn.map(n=>`<option value="${esc(n)}"></option>`).join("");
+  $("f_org").innerHTML='<option value="">— none —</option>'+[...state.orgs].sort((a,b)=>a.name.localeCompare(b.name)).map(o=>`<option value="${o.id}">${esc(o.name)}</option>`).join("");
+}
+
+/* ---- Option helpers ---- */
+function orgOptionsHTML(sel){ return '<option value="">— none —</option>'+[...state.orgs].sort((a,b)=>a.name.localeCompare(b.name)).map(o=>`<option value="${o.id}"${sel===o.id?" selected":""}>${esc(o.name)}</option>`).join(""); }
+function countyOptionsHTML(sel){ return '<option value="">— none —</option>'+[...state.counties].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}"${sel===c.name?" selected":""}>${esc(c.name)}</option>`).join(""); }
+function districtOptionsHTML(sel){ return DISTRICTS.map(d=>`<option value="${d}"${sel===d?" selected":""}>${d} District</option>`).join(""); }
+
+/* ---- Searchable dropdown component ---- */
+const COMBOS=[];
+function closeAllCombos(except){ COMBOS.forEach(c=>{ if(c!==except) c.close(); }); }
+document.addEventListener("click",()=>closeAllCombos(null));
+function createCombo(o){
+  const host=o.host; host.innerHTML=`
+    <div class="combo-trigger"><span class="ct-label placeholder"></span><span class="caret">▾</span></div>
+    <div class="combo-panel">
+      <div class="combo-search"><input type="text" placeholder="${esc(o.searchPlaceholder||'Search…')}" autocomplete="off"></div>
+      <div class="combo-list"></div>
+    </div>`;
+  const trigger=host.querySelector(".combo-trigger"), labelEl=host.querySelector(".ct-label"),
+        panel=host.querySelector(".combo-panel"), search=host.querySelector(".combo-search input"),
+        list=host.querySelector(".combo-list");
+  let curValue=null, query="";
+  function items(){ return o.getItems(); }
+  function setLabel(){ const f=items().find(it=>!it.action&&String(it.value)===String(curValue));
+    if(f){ labelEl.textContent=f.label; labelEl.classList.remove("placeholder"); }
+    else { labelEl.textContent=(typeof o.placeholder==="function"?o.placeholder():o.placeholder)||"Select…"; labelEl.classList.add("placeholder"); } }
+  function renderList(){
+    const q=query.toLowerCase(), all=items();
+    const actions=all.filter(it=>it.action), normal=all.filter(it=>!it.action);
+    const arr=normal.filter(it=>!q||((it.label+" "+(it.sub||"")).toLowerCase().includes(q)));
+    let html="";
+    for(const it of actions) html+=`<div class="combo-opt combo-add" data-action="${esc(it.action)}"><span class="co-label">${esc(it.label)}</span></div>`;
+    if(o.allLabel) html+=`<div class="combo-opt${curValue==null?" sel":""}" data-val="__all__"><span class="co-label" style="color:var(--plat-2);font-style:italic">${esc(o.allLabel)}</span></div>`;
+    if(arr.length===0) html+=`<div class="combo-empty">No matches.</div>`;
+    for(const it of arr) html+=`<div class="combo-opt${String(curValue)===String(it.value)?" sel":""}" data-val="${esc(it.value)}"><span class="co-label">${esc(it.label)}</span>${it.sub?`<span class="co-sub">${esc(it.sub)}</span>`:""}</div>`;
+    list.innerHTML=html;
+  }
+  const api={
+    open(){ closeAllCombos(api); host.classList.add("open"); query=""; search.value=""; renderList(); setTimeout(()=>search.focus(),10); },
+    close(){ host.classList.remove("open"); },
+    isOpen(){ return host.classList.contains("open"); },
+    refresh(){ setLabel(); if(api.isOpen()) renderList(); },
+    setValue(v){ curValue=(v==null?null:v); setLabel(); },
+    getValue(){ return curValue; },
+    clear(){ curValue=null; setLabel(); }
+  };
+  trigger.addEventListener("click",e=>{ e.stopPropagation(); api.isOpen()?api.close():api.open(); });
+  panel.addEventListener("click",e=>e.stopPropagation());
+  search.addEventListener("input",()=>{ query=search.value; renderList(); });
+  list.addEventListener("click",e=>{ const opt=e.target.closest(".combo-opt"); if(!opt) return;
+    if(opt.dataset.action){ api.close(); o.onAction&&o.onAction(opt.dataset.action); return; }
+    curValue=(opt.dataset.val==="__all__")?null:opt.dataset.val; setLabel(); api.close(); o.onSelect(curValue); });
+  setLabel(); COMBOS.push(api); return api;
+}
+function orgItems(){
+  const items=[...state.orgs].sort((a,b)=>a.name.localeCompare(b.name)).map(o=>({value:o.id,label:o.name,sub:o.type}));
+  if(state.contacts.some(c=>!c.orgId)) items.push({value:"__none__",label:"Unaffiliated",sub:"No organization"});
+  return items;
+}
+function locItems(){
+  if(filters.locType==="city"){ const cities=[...state.cities].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>({value:c.name,label:c.name,sub:c.county?c.county+" Co.":""})); return [{action:"addcity",label:"＋  Add a city…"},...cities]; }
+  return [...state.counties].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>({value:c.name,label:c.name,sub:c.district+" Dist."}));
+}
+function buildCombos(){
+  orgCombo=createCombo({host:$("orgCombo"),placeholder:"Choose an organization",searchPlaceholder:"Search organizations…",allLabel:"— None (hide people) —",getItems:orgItems,onSelect:onOrgChange});
+  locCombo=createCombo({host:$("locCombo"),placeholder:()=>filters.locType==="city"?"Choose a city":"Choose a county",searchPlaceholder:"Search…",allLabel:"— None —",getItems:locItems,onSelect:onLocChange,onAction:onLocAction});
+}
+function refreshCombos(){ if(orgCombo) orgCombo.refresh(); if(locCombo) locCombo.refresh(); }
+function onOrgChange(v){ filters.orgId=v; ui.selectedPersonId=null; ui.personSearch=""; renderLower(); }
+function onLocChange(v){ filters.locValue=v; ui.editingLoc=false; renderLocationCard(); renderLower(); }
+function setLocType(type){
+  filters.locType=type; filters.locValue=null; ui.editingLoc=false;
+  if(locCombo) locCombo.clear();
+  document.querySelectorAll("#locSeg button").forEach(b=>b.classList.toggle("active",b.dataset.loc===type));
+  if(locCombo) locCombo.refresh();
+  renderLocationCard(); renderLower();
+}
+function onLocAction(a){ if(a==="addcity") openAddCity(); }
+function openAddCity(){
+  $("ac_name").value="";
+  $("ac_county").innerHTML=countyOptionsHTML("");
+  const m=$("ac_msg"); m.textContent=""; m.className="ai-status";
+  open("addCityOverlay");
+  setTimeout(()=>$("ac_name").focus(),20);
+}
+function addCityGo(){
+  const name=$("ac_name").value.trim(), county=$("ac_county").value, m=$("ac_msg");
+  const fail=t=>{ m.textContent=t; m.className="ai-status err"; };
+  if(!name) return fail("Enter a city name.");
+  if(!county) return fail("Choose the county this city is in.");
+  if(state.cities.some(c=>c.name.toLowerCase()===name.toLowerCase())) return fail("That city already exists.");
+  state.cities.push({id:uid("city"),name,county,courthouse:"",prosecutingOrgId:"",notes:""});
+  persist();
+  close("addCityOverlay");
+  filters.locType="city"; filters.locValue=name; ui.editingLoc=false;
+  document.querySelectorAll("#locSeg button").forEach(b=>b.classList.toggle("active",b.dataset.loc==="city"));
+  render();
+  if(locCombo) locCombo.setValue(name);
+  toast(name+" added; linked to "+county+" County.");
+}
+
+/* ---- Dedupe ---- */
+function isDuplicate(name,email,orgId){
+  const nn=normName(name), em=(email||"").toLowerCase().trim();
+  return state.contacts.some(c=>{
+    if(em && (c.email||"").toLowerCase().trim()===em) return true;
+    if(nn && normName(c.name)===nn){ if(orgId===undefined) return true; if((c.orgId||"")===(orgId||"")) return true; }
+    return false;
+  });
+}
+function roleFromTitle(t){
+  const s=(t||"").toLowerCase();
+  if(/paralegal/.test(s)) return "Paralegal";
+  if(/investigat/.test(s)) return "Investigator";
+  if(/(attorney|lawyer|partner|associate|counsel|esq|shareholder)/.test(s)) return "Defense Attorney";
+  if(/clerk/.test(s)) return "Law Clerk";
+  return "Legal Staff";
+}
+
+/* ---- AI transport ---- */
+async function postClaude(url,body,headers){
+  const res=await fetch(url,{method:"POST",headers:Object.assign({"Content-Type":"application/json"},headers||{}),body:JSON.stringify(body)});
+  if(!res.ok){ let t=""; try{t=await res.text();}catch(e){} throw new Error("HTTP "+res.status+(t?": "+t.slice(0,140):"")); }
+  return res.json();
+}
+async function callClaudeWeb(prompt){
+  const base=workerBase();
+  const body={model:MODEL,max_tokens:base?2000:1024,messages:[{role:"user",content:prompt}],tools:[{type:"web_search_20250305",name:"web_search",max_uses:5}]};
+  if(base) return postClaude(base+"/messages",body,authHeaders());
+  return postClaude("https://api.anthropic.com/v1/messages",body);
+}
+async function callClaudeGmail(prompt){
+  const body={model:MODEL,max_tokens:1000,messages:[{role:"user",content:prompt}],mcp_servers:[GMAIL_MCP]};
+  return postClaude("https://api.anthropic.com/v1/messages",body);
+}
+function extractText(data){ return (data&&data.content?data.content:[]).filter(b=>b.type==="text").map(b=>b.text).join("\n"); }
+function parseJsonLoose(text){
+  if(!text) return null;
+  let t=text.replace(/```json/gi,"").replace(/```/g,"").trim();
+  const s=t.search(/[\[{]/); if(s>=0) t=t.slice(s);
+  try{ return JSON.parse(t); }catch(e){}
+  const m=t.match(/\[[\s\S]*\]/); if(m){ try{ return JSON.parse(m[0]); }catch(e){} }
+  return null;
+}
+function status(text,cls,spin){ const el=$("aiStatus"); el.className="ai-status"+(cls?(" "+cls):""); el.innerHTML=(spin?`<span class="spin"></span>`:"")+esc(text); }
+function setWorking(on){ $("aibar").classList.toggle("working",on); $("firmBtn").disabled=on; $("gmailBtn").disabled=on; $("firmInput").disabled=on; }
+
+async function pullFirm(){
+  const name=$("firmInput").value.trim(); if(!name){ $("firmInput").focus(); return; }
+  setWorking(true); status("Searching the web for "+name+"…","",true);
+  try{
+    const prompt=`You are helping build a professional contact directory. Using web search, find the attorneys and staff listed on the official website of "${name}" (their attorneys / team / people page). For each person capture: full name, job title, work email, and direct phone. Return ONLY a JSON array, in exactly this shape:\n[{"name":"","title":"","email":"","phone":""}]\nUse "" for any field you cannot find. Do not invent emails or phone numbers; only include details actually published. If you cannot find any staff, return exactly [].`;
+    const data=await callClaudeWeb(prompt);
+    const arr=parseJsonLoose(extractText(data));
+    if(!Array.isArray(arr)||arr.length===0){ status("Staff Information Unavailable.","err"); setWorking(false); return; }
+    let org=state.orgs.find(o=>o.name.toLowerCase()===name.toLowerCase());
+    if(!org){ org={id:uid("org"),name:name,type:"Defense Firm",county:"",cities:[],notes:""}; state.orgs.push(org); }
+    let added=0,dup=0;
+    for(const p of arr){ const pn=(p.name||"").trim(); if(!pn) continue;
+      if(isDuplicate(pn,p.email,org.id)){ dup++; continue; }
+      state.contacts.push({id:uid("c"),name:pn,role:roleFromTitle(p.title),title:(p.title||"").trim(),orgId:org.id,city:"",county:org.county||"",districtOverride:"",phone:(p.phone||"").trim(),email:(p.email||"").trim(),notes:"",photo:"",prosecutorType:""});
+      added++;
+    }
+    persist();
+    filters.orgId=org.id; ui.selectedPersonId=null; ui.personSearch="";
+    if(orgCombo) orgCombo.setValue(org.id);
+    render();
+    status(added>0?`Added ${added} from ${org.name}${dup?` · ${dup} already in your list`:""}.`:`Everyone listed for ${org.name} is already in your directory.`,"ok");
+    $("firmInput").value="";
+  }catch(e){
+    status("Couldn’t reach the AI. Outside Claude.ai, open ◍ Connect and link your Worker; also enable Web Search in your Anthropic Console.","err");
+  }
+  setWorking(false);
+}
+async function checkGmail(){
+  setWorking(true); status("Scanning your recent inbox…","",true);
+  try{
+    const prompt=`Use the Gmail tools to look through my most recent received emails. Identify the distinct people who have emailed me — display name and email address. Skip automated, no-reply, and notification addresses. Return ONLY a JSON array, most recent first, up to 40 people, in exactly this shape:\n[{"name":"","email":""}]\nUse the sender's name; if none, use the part of the address before the @.`;
+    const data=await callClaudeGmail(prompt);
+    const arr=parseJsonLoose(extractText(data));
+    if(!Array.isArray(arr)||arr.length===0){ status("No senders found, or Gmail isn’t reachable here. Check Gmail works inside Claude.ai with Gmail connected.","err"); setWorking(false); return; }
+    const seen=new Set(); gmailSenders=[];
+    for(const p of arr){ const em=(p.email||"").toLowerCase().trim(); if(!em||seen.has(em)) continue; seen.add(em); gmailSenders.push({name:(p.name||em.split("@")[0]).trim(),email:em}); }
+    status(`Found ${gmailSenders.length} people in your inbox.`,"ok");
+    $("gmailFilter").value=""; renderGmail(); open("gmailOverlay");
+  }catch(e){
+    status("Couldn’t reach Gmail. Check Gmail works inside Claude.ai with Gmail connected.","err");
+  }
+  setWorking(false);
+}
+function gmailDup(s){ return state.contacts.some(c=>(c.email||"").toLowerCase().trim()===s.email); }
+function renderGmail(){
+  const f=($("gmailFilter").value||"").toLowerCase();
+  const rows=gmailSenders.filter(s=>!f||s.name.toLowerCase().includes(f)||s.email.includes(f));
+  $("gmailList").innerHTML=rows.length?rows.map(s=>{ const dup=gmailDup(s);
+    return `<label class="g-row${dup?" dup":""}"><input type="checkbox" data-email="${esc(s.email)}" ${dup?"disabled":""}>
+      <div class="g-main"><div class="g-name">${esc(s.name)}</div><div class="g-email">${esc(s.email)}</div></div>
+      ${dup?`<span class="g-tag">already added</span>`:""}</label>`; }).join(""):`<div class="empty-list">No matches.</div>`;
+  $("gmailCount").textContent=`${gmailSenders.filter(s=>!gmailDup(s)).length} new · ${gmailSenders.length} total`;
+}
+function gmailAdd(){
+  const checks=[...$("gmailList").querySelectorAll("input[type=checkbox]:checked")]; let added=0;
+  for(const ch of checks){ const s=gmailSenders.find(x=>x.email===ch.dataset.email); if(!s) continue;
+    if(isDuplicate(s.name,s.email,undefined)) continue;
+    state.contacts.push({id:uid("c"),name:s.name,role:"Other",title:"",orgId:"",city:"",county:"",districtOverride:"",phone:"",email:s.email,notes:"Added from Gmail",photo:"",prosecutorType:""});
+    added++;
+  }
+  persist(); close("gmailOverlay");
+  filters.orgId="__none__"; ui.selectedPersonId=null; ui.personSearch="";
+  if(orgCombo) orgCombo.setValue("__none__");
+  render();
+  status(added?`Added ${added} contact(s) from Gmail.`:"No new contacts added.","ok");
+}
+
+/* ---- People ---- */
+function locEntity(){
+  if(filters.locValue==null) return null;
+  return filters.locType==="city" ? state.cities.find(c=>c.name===filters.locValue)
+                                  : state.counties.find(c=>c.name===filters.locValue);
+}
+function impliedOrgId(){ const e=locEntity(); return (e&&e.prosecutingOrgId)?e.prosecutingOrgId:null; }
+function shownOrgId(){ return filters.orgId!=null ? filters.orgId : impliedOrgId(); }
+function finishPeople(arr){
+  const q=(ui.personSearch||"").toLowerCase();
+  if(q) arr=arr.filter(c=>[c.name,c.title,c.role,c.email,c.phone,c.city,c.county].join(" ").toLowerCase().includes(q));
+  return arr.slice().sort((a,b)=>a.name.localeCompare(b.name));
+}
+function peopleList(){
+  if(filters.orgId!=null){
+    let arr=state.contacts.filter(c=> filters.orgId==="__none__" ? !c.orgId : c.orgId===filters.orgId );
+    if(filters.locValue!=null){
+      if(filters.locType==="city") arr=arr.filter(c=>(c.city||"")===filters.locValue);
+      else arr=arr.filter(c=>(c.county||"")===filters.locValue);
+    }
+    return finishPeople(arr);
+  }
+  const oid=impliedOrgId();
+  if(oid) return finishPeople(state.contacts.filter(c=>c.orgId===oid));
+  return null;
+}
+function personRow(c){
+  const sub=[c.title||c.role, c.city||c.county].filter(Boolean).join(" · ");
+  return `<div class="prow${ui.selectedPersonId===c.id?" sel":""}" data-person="${c.id}">${avatarHTML(c,"sm")}
+    <span class="it-name">${esc(c.name)}${sub?` <span class="it-sub">· ${esc(sub)}</span>`:""}</span></div>`;
+}
+function peopleListHTML(arr){ return arr.length?arr.map(personRow).join(""):`<div class="empty-list">No people match.</div>`; }
+function render(){ refreshFormLists(); refreshCombos(); renderLocationCard(); renderLower(); }
+function renderLower(){
+  const lower=$("lower"), col=$("peopleCol"), card=$("contactCard");
+  const people=peopleList();
+  if(people==null){
+    lower.classList.add("single");
+    card.style.display="none";
+    const msg = filters.locValue!=null
+      ? `No prosecuting office is linked to <b>${esc(filters.locValue)}</b> yet. Set one on its card below, or choose an organization above.`
+      : `Choose an <b>organization</b> above; or pick a city or county to see who prosecutes there.`;
+    col.innerHTML=`<div class="prompt">${msg}</div>`;
+    return;
+  }
+  lower.classList.remove("single"); card.style.display="";
+  const oid=shownOrgId();
+  const org=(oid==null||oid==="__none__")?null:orgById(oid);
+  const implied = filters.orgId==null && org!=null;
+  const title=org?org.name:"Unaffiliated";
+  let sub="";
+  if(implied) sub=`prosecutes ${esc(filters.locValue)}`;
+  else if(filters.locValue) sub=esc(filters.locValue);
+  col.innerHTML=`<div class="panel">
+      <div class="panel-head"><span class="led"></span><span class="ph-title">${esc(title)}${sub?` <span style="color:var(--muted-2);font-size:11px;font-weight:300">· ${sub}</span>`:""}</span><span class="ph-n">${people.length}</span></div>
+      <div class="panel-search"><input id="personSearch" type="text" placeholder="Search people…" value="${esc(ui.personSearch||"")}" autocomplete="off"></div>
+      <div class="panel-list" id="peopleList">${peopleListHTML(people)}</div>
+    </div>`;
+  const ps=$("personSearch");
+  ps.oninput=()=>{ ui.personSearch=ps.value; $("peopleList").innerHTML=peopleListHTML(peopleList()); };
+  renderDetail();
+}
+function renderDetail(){
+  const host=$("contactCard"); if(!host) return;
+  const c=ui.selectedPersonId?state.contacts.find(x=>x.id===ui.selectedPersonId):null;
+  if(!c){ host.innerHTML=`<div class="d-empty">Select a person to view their card.</div>`; return; }
+  const color=ROLE_COLORS[c.role]||"#C8CDD6";
+  const dist=c.districtOverride||countyToDistrict(c.county);
+  const field=(k,v)=>v?`<div class="d-field"><div class="k">${k}</div><div class="v">${v}</div></div>`:"";
+  const tel=c.phone?`<a href="tel:${esc(c.phone.replace(/[^0-9+]/g,''))}">${esc(c.phone)}</a>`:"";
+  const mail=c.email?`<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>`:"";
+  let locFields="";
+  if(c.role==="Prosecutor"&&c.prosecutorType){
+    const loc=c.prosecutorType==="City"?(c.city||""):(c.county?c.county+" County":"");
+    locFields=field("Prosecutor",esc(c.prosecutorType+" Prosecutor")+(loc?` <span style="color:var(--plat-dim)">· ${esc(loc)}</span>`:""));
+  } else {
+    locFields=field("City",esc(c.city))+field("County",c.county?esc(c.county)+(dist?` <span style="color:var(--plat-dim)">(${dist} District)</span>`:""):"");
+  }
+  host.innerHTML=`<div class="d-top">${avatarHTML(c,"xl")}
+      <div class="d-id"><div class="d-name">${esc(c.name)}</div>${c.title?`<div class="d-title">${esc(c.title)}</div>`:""}</div>
+      <span class="badge" style="--rc:${color}"><span class="dot-badge"></span>${esc(c.role||"Other")}</span>
+      <div class="d-actions"><button class="btn-sm" data-editperson="${c.id}">Edit</button><button class="btn-danger btn-sm" data-delperson="${c.id}">Delete</button></div>
+    </div>
+    <div class="d-fields">
+      ${field("Organization",esc(orgName(c.orgId))||"<span style='color:var(--muted-2)'>Unaffiliated</span>")}
+      ${locFields}
+      ${field("Phone",tel)}
+      ${field("Email",mail)}
+      ${field("Notes",esc(c.notes))}
+    </div>`;
+}
+
+/* ---- Location card ---- */
+function locField(k,v){ return `<div class="d-field"><div class="k">${k}</div><div class="v"${v?"":' style="color:var(--muted-2)"'}>${v||"—"}</div></div>`; }
+function renderLocationCard(){
+  const host=$("locCard");
+  if(filters.locValue==null){ host.style.display="none"; host.innerHTML=""; return; }
+  host.style.display="";
+  if(filters.locType==="city"){
+    const city=state.cities.find(c=>c.name===filters.locValue);
+    if(!city){ host.style.display="none"; host.innerHTML=""; return; }
+    host.innerHTML=ui.editingLoc?cityEditHTML(city):cityViewHTML(city);
+  } else {
+    const co=state.counties.find(c=>c.name===filters.locValue);
+    if(!co){ host.style.display="none"; host.innerHTML=""; return; }
+    host.innerHTML=ui.editingLoc?countyEditHTML(co):countyViewHTML(co);
+  }
+}
+function cityViewHTML(city){
+  const dist=countyToDistrict(city.county);
+  return `<div class="d-top"><div class="loc-ico">⌖</div>
+      <div class="d-id"><div class="d-name">${esc(city.name)}</div><div class="d-title">City</div></div>
+      <span class="badge" style="--rc:#9AA6E0"><span class="dot-badge"></span>City</span>
+      <div class="d-actions"><button class="btn-sm" data-editloc>Edit card</button></div></div>
+    <div class="d-fields">
+      ${locField("County",city.county?esc(city.county)+" County":"")}
+      ${locField("Judicial District",dist?dist+" District":"")}
+      ${locField("Courthouse",esc(city.courthouse))}
+      ${locField("Prosecutor's Office",esc(orgName(city.prosecutingOrgId)))}
+      ${locField("Notes",esc(city.notes))}
+    </div>`;
+}
+function cityEditHTML(city){
+  return `<div class="d-top"><div class="loc-ico">⌖</div><div class="d-id"><div class="d-name">${esc(city.name)}</div><div class="d-title">Editing city card</div></div></div>
+    <div class="edit-grid">
+      <div class="ff"><label>County</label><select id="lc_county">${countyOptionsHTML(city.county)}</select></div>
+      <div class="ff"><label>Courthouse</label><input id="lc_courthouse" value="${esc(city.courthouse||"")}" placeholder="Courthouse typically attended"></div>
+      <div class="ff full"><label>Prosecutor's office</label><select id="lc_pros">${orgOptionsHTML(city.prosecutingOrgId)}</select></div>
+      <div class="ff full"><label>Notes</label><textarea id="lc_notes" placeholder="Which courtroom, scheduling notes, etc.">${esc(city.notes||"")}</textarea></div>
+    </div>
+    <div class="edit-acts"><button class="btn-maroon btn-sm" data-saveloc>Save card</button><button class="btn-sm" data-cancelloc>Cancel</button></div>`;
+}
+function countyViewHTML(co){
+  return `<div class="d-top"><div class="loc-ico">⚖</div>
+      <div class="d-id"><div class="d-name">${esc(co.name)} County</div><div class="d-title">${co.district} Judicial District</div></div>
+      <span class="badge" style="--rc:#D9A441"><span class="dot-badge"></span>County</span>
+      <div class="d-actions"><button class="btn-sm" data-editloc>Edit card</button></div></div>
+    <div class="d-fields">
+      ${locField("Judicial District",co.district?co.district+" District":"")}
+      ${locField("Courthouse",esc(co.courthouse))}
+      ${locField("County Attorney / Prosecutor",esc(orgName(co.prosecutingOrgId)))}
+      ${locField("Notes",esc(co.notes))}
+    </div>`;
+}
+function countyEditHTML(co){
+  return `<div class="d-top"><div class="loc-ico">⚖</div><div class="d-id"><div class="d-name">${esc(co.name)} County</div><div class="d-title">Editing county card</div></div></div>
+    <div class="edit-grid">
+      <div class="ff"><label>Judicial district</label><select id="lc_district">${districtOptionsHTML(co.district)}</select></div>
+      <div class="ff"><label>Courthouse</label><input id="lc_courthouse" value="${esc(co.courthouse||"")}" placeholder="Courthouse typically attended"></div>
+      <div class="ff full"><label>County Attorney / Prosecutor's office</label><select id="lc_pros">${orgOptionsHTML(co.prosecutingOrgId)}</select></div>
+      <div class="ff full"><label>Notes</label><textarea id="lc_notes" placeholder="Filing notes, key staff, etc.">${esc(co.notes||"")}</textarea></div>
+    </div>
+    <div class="edit-acts"><button class="btn-maroon btn-sm" data-saveloc>Save card</button><button class="btn-sm" data-cancelloc>Cancel</button></div>`;
+}
+function saveLoc(){
+  if(filters.locType==="city"){
+    const city=state.cities.find(c=>c.name===filters.locValue); if(!city) return;
+    city.county=$("lc_county").value; city.courthouse=$("lc_courthouse").value.trim();
+    city.prosecutingOrgId=$("lc_pros").value; city.notes=$("lc_notes").value.trim();
+  } else {
+    const co=state.counties.find(c=>c.name===filters.locValue); if(!co) return;
+    co.district=$("lc_district").value; co.courthouse=$("lc_courthouse").value.trim();
+    co.prosecutingOrgId=$("lc_pros").value; co.notes=$("lc_notes").value.trim();
+    rebuildCountySelect();
+  }
+  ui.editingLoc=false; persist(); render(); toast("Card saved.");
+}
+
+/* ---- Contact modal ---- */
+function updatePhotoPreview(){
+  const el=$("photoPreview");
+  if(editingPhoto){ el.className="avatar xxl"; el.style.backgroundImage=`url('${editingPhoto}')`; el.textContent=""; $("photoRemove").style.display="inline-flex"; }
+  else { el.className="avatar xxl ph"; el.style.backgroundImage="none"; el.style.setProperty("--ac","#7B1E2B"); el.textContent=initials($("f_name").value); $("photoRemove").style.display="none"; }
+}
+function updateForm(){
+  const isPros=$("f_role").value==="Prosecutor", pt=$("f_prosType").value;
+  $("prosTypeWrap").style.display=isPros?"flex":"none";
+  if(!isPros){ $("cityWrap").style.display="flex"; $("countyWrap").style.display="flex"; }
+  else if(pt==="City"){ $("cityWrap").style.display="flex"; $("countyWrap").style.display="none"; }
+  else if(pt==="County"){ $("cityWrap").style.display="none"; $("countyWrap").style.display="flex"; }
+  else { $("cityWrap").style.display="none"; $("countyWrap").style.display="none"; }
+}
+function openContact(id){
+  editingContactId=id||null;
+  const c=id?state.contacts.find(x=>x.id===id):null;
+  editingPhoto=c?(c.photo||""):"";
+  $("contactTitle").textContent=c?"Edit contact":"Add contact";
+  refreshFormLists();
+  $("f_name").value=c?c.name:""; $("f_role").value=c?c.role:"Defense Attorney"; $("f_title").value=c?c.title||"":"";
+  $("f_prosType").value=c?c.prosecutorType||"":"";
+  $("f_org").value=c?c.orgId||"":""; $("f_city").value=c?c.city||"":""; $("f_county").value=c?c.county||"":"";
+  $("f_district").value=c?c.districtOverride||"":""; $("f_phone").value=c?c.phone||"":""; $("f_email").value=c?c.email||"":""; $("f_notes").value=c?c.notes||"":"";
+  $("deleteContactBtn").style.display=c?"inline-flex":"none";
+  updateForm(); updatePhotoPreview(); districtHint();
+  open("contactOverlay"); setTimeout(()=>$("f_name").focus(),30);
+}
+function districtHint(){
+  const county=$("f_county").value, auto=countyToDistrict(county), ov=$("f_district").value, h=$("districtHint");
+  if(ov) h.textContent="Override set to "+ov+" District.";
+  else if(auto) h.textContent=county+" → "+auto+" District (auto).";
+  else h.textContent="";
+}
+function saveContact(){
+  const name=$("f_name").value.trim(); if(!name){ toast("Name is required."); $("f_name").focus(); return; }
+  const isPros=$("f_role").value==="Prosecutor";
+  const cityVisible=$("cityWrap").style.display!=="none", countyVisible=$("countyWrap").style.display!=="none";
+  const data={name,role:$("f_role").value,title:$("f_title").value.trim(),orgId:$("f_org").value,
+    city:cityVisible?$("f_city").value.trim():"", county:countyVisible?$("f_county").value:"",
+    districtOverride:$("f_district").value, prosecutorType:isPros?$("f_prosType").value:"",
+    phone:$("f_phone").value.trim(), email:$("f_email").value.trim(), notes:$("f_notes").value.trim(), photo:editingPhoto};
+  if(editingContactId){ Object.assign(state.contacts.find(x=>x.id===editingContactId),data); ui.selectedPersonId=editingContactId; toast("Contact updated."); }
+  else { const nid=uid("c"); state.contacts.push(Object.assign({id:nid},data)); ui.selectedPersonId=nid; if(data.orgId) filters.orgId=data.orgId; else filters.orgId="__none__"; if(orgCombo) orgCombo.setValue(filters.orgId); toast("Contact added."); }
+  const cy=data.city;
+  if(cy&&!state.cities.some(x=>x.name.toLowerCase()===cy.toLowerCase())) state.cities.push({id:uid("city"),name:cy,county:data.county,courthouse:"",prosecutingOrgId:"",notes:""});
+  persist(); close("contactOverlay"); render();
+}
+function deleteContact(id){
+  const c=state.contacts.find(x=>x.id===id); if(!c) return;
+  if(confirm("Delete "+c.name+"? This cannot be undone.")){
+    state.contacts=state.contacts.filter(x=>x.id!==id);
+    if(ui.selectedPersonId===id) ui.selectedPersonId=null;
+    persist(); close("contactOverlay"); render(); toast("Contact deleted.");
+  }
+}
+function resizeImage(file,size,cb){
+  const img=new Image(), url=URL.createObjectURL(file);
+  img.onload=()=>{ const cv=document.createElement("canvas"); cv.width=size; cv.height=size; const ctx=cv.getContext("2d");
+    const scale=Math.max(size/img.width,size/img.height), w=img.width*scale, h=img.height*scale;
+    ctx.drawImage(img,(size-w)/2,(size-h)/2,w,h); URL.revokeObjectURL(url); cb(cv.toDataURL("image/jpeg",0.82)); };
+  img.onerror=()=>{ URL.revokeObjectURL(url); cb(null); };
+  img.src=url;
+}
+
+/* ---- Manage ---- */
+function openManage(tab){ ui.activeTab=tab||ui.activeTab; renderManage(); open("manageOverlay"); }
+function renderManage(){
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.tab===ui.activeTab));
+  $("manageContent").innerHTML=ui.activeTab==="orgs"?orgsPanel():ui.activeTab==="cities"?citiesPanel():countiesPanel();
+}
+function orgsPanel(){
+  const e=editingEntity.orgs;
+  const typeOpts=ORG_TYPES.map(t=>`<option value="${esc(t)}"${e&&e.type===t?" selected":""}>${esc(t)}</option>`).join("");
+  const list=[...state.orgs].sort((a,b)=>a.name.localeCompare(b.name)).map(o=>{ const n=state.contacts.filter(c=>c.orgId===o.id).length;
+    return `<div class="m-row"><div class="m-main"><div class="m-name">${esc(o.name)}<span class="pill">${esc(o.type)}</span></div>
+      <div class="m-sub">${o.county?esc(o.county)+" County":"—"}${o.cities&&o.cities.length?" · prosecutes: "+esc(o.cities.join(", ")):""} · ${n} contact${n===1?"":"s"}</div></div>
+      <div class="m-acts"><button class="btn-sm" data-eorg="${o.id}">Edit</button><button class="btn-danger btn-sm" data-dorg="${o.id}">Delete</button></div></div>`; }).join("");
+  return `<div class="fgrid">
+      <div class="ff full"><label>${e?"Edit":"Add"} organization name</label><input id="o_name" value="${e?esc(e.name):""}" placeholder="e.g. Bloomington City Attorney"></div>
+      <div class="ff"><label>Type</label><select id="o_type">${typeOpts}</select></div>
+      <div class="ff"><label>County</label><select id="o_county">${countyOptionsHTML(e?e.county:"")}</select></div>
+      <div class="ff full"><label>Cities it prosecutes for (comma-separated)</label><input id="o_cities" value="${e&&e.cities?esc(e.cities.join(", ")):""}" placeholder="e.g. Bloomington, Edina, Eden Prairie"></div>
+      <div class="ff full"><label>Notes</label><input id="o_notes" value="${e?esc(e.notes||""):""}" placeholder="Optional"></div></div>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn-maroon btn-sm" data-saveorg>${e?"Save changes":"Add organization"}</button>${e?`<button class="btn-sm" data-cancelorg>Cancel edit</button>`:""}</div>
+    <div class="manage-list">${list||'<div class="m-row"><div class="m-sub">None yet.</div></div>'}</div>`;
+}
+function citiesPanel(){
+  const e=editingEntity.cities;
+  const list=[...state.cities].sort((a,b)=>a.name.localeCompare(b.name)).map(ci=>`<div class="m-row"><div class="m-main"><div class="m-name">${esc(ci.name)}</div>
+      <div class="m-sub">${ci.county?esc(ci.county)+" County":"—"}${ci.courthouse?" · "+esc(ci.courthouse):""}${ci.prosecutingOrgId?" · "+esc(orgName(ci.prosecutingOrgId)):""}</div></div>
+      <div class="m-acts"><button class="btn-sm" data-ecity="${ci.id}">Edit</button><button class="btn-danger btn-sm" data-dcity="${ci.id}">Delete</button></div></div>`).join("");
+  return `<div class="fgrid">
+      <div class="ff"><label>${e?"Edit":"Add"} city name</label><input id="c_name" value="${e?esc(e.name):""}" placeholder="e.g. Edina"></div>
+      <div class="ff"><label>County</label><select id="c_county">${countyOptionsHTML(e?e.county:"")}</select></div>
+      <div class="ff full"><label>Courthouse</label><input id="c_courthouse" value="${e?esc(e.courthouse||""):""}" placeholder="Courthouse typically attended"></div>
+      <div class="ff full"><label>Prosecutor's office</label><select id="c_org">${orgOptionsHTML(e?e.prosecutingOrgId:"")}</select></div>
+      <div class="ff full"><label>Notes</label><input id="c_notes" value="${e?esc(e.notes||""):""}" placeholder="Optional"></div></div>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn-maroon btn-sm" data-savecity>${e?"Save changes":"Add city"}</button>${e?`<button class="btn-sm" data-cancelcity>Cancel edit</button>`:""}</div>
+    <div class="manage-list">${list||'<div class="m-row"><div class="m-sub">None yet.</div></div>'}</div>`;
+}
+function countiesPanel(){
+  const e=editingEntity.counties;
+  const list=[...state.counties].sort((a,b)=>(parseInt(a.district)-parseInt(b.district))||a.name.localeCompare(b.name)).map(co=>`<div class="m-row"><div class="m-main"><div class="m-name">${esc(co.name)}<span class="pill">${co.district} District</span></div>
+      <div class="m-sub">${co.courthouse?esc(co.courthouse):"—"}${co.prosecutingOrgId?" · "+esc(orgName(co.prosecutingOrgId)):""}</div></div>
+      <div class="m-acts"><button class="btn-sm" data-ecounty="${esc(co.name)}">Edit</button><button class="btn-danger btn-sm" data-dcounty="${esc(co.name)}">Delete</button></div></div>`).join("");
+  return `<div style="font-size:11.5px;color:var(--muted-2);margin-bottom:7px;letter-spacing:.03em">All 87 Minnesota counties are pre-loaded with their judicial district.</div>
+    <div class="fgrid"><div class="ff"><label>${e?"Edit":"Add"} county name</label><input id="ct_name" value="${e?esc(e.name):""}" ${e?"readonly":""} placeholder="County name"></div>
+      <div class="ff"><label>Judicial district</label><select id="ct_district">${districtOptionsHTML(e?e.district:"4th")}</select></div>
+      <div class="ff full"><label>Courthouse</label><input id="ct_courthouse" value="${e?esc(e.courthouse||""):""}" placeholder="Courthouse typically attended"></div>
+      <div class="ff full"><label>County Attorney / Prosecutor's office</label><select id="ct_org">${orgOptionsHTML(e?e.prosecutingOrgId:"")}</select></div>
+      <div class="ff full"><label>Notes</label><input id="ct_notes" value="${e?esc(e.notes||""):""}" placeholder="Optional"></div></div>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn-maroon btn-sm" data-savecounty>${e?"Save changes":"Add county"}</button>${e?`<button class="btn-sm" data-cancelcounty>Cancel edit</button>`:""}</div>
+    <div class="manage-list">${list}</div>`;
+}
+function saveOrg(){ const name=$("o_name").value.trim(); if(!name){toast("Name required.");return;}
+  const p={name,type:$("o_type").value,county:$("o_county").value,cities:$("o_cities").value.split(",").map(s=>s.trim()).filter(Boolean),notes:$("o_notes").value.trim()};
+  if(editingEntity.orgs){ Object.assign(editingEntity.orgs,p); editingEntity.orgs=null; toast("Organization updated.");} else { state.orgs.push(Object.assign({id:uid("org")},p)); toast("Organization added."); }
+  persist(); renderManage(); render();
+}
+function saveCity(){ const name=$("c_name").value.trim(); if(!name){toast("Name required.");return;}
+  const p={name,county:$("c_county").value,courthouse:$("c_courthouse").value.trim(),prosecutingOrgId:$("c_org").value,notes:$("c_notes").value.trim()};
+  if(editingEntity.cities){ Object.assign(editingEntity.cities,p); editingEntity.cities=null; toast("City updated.");} else { state.cities.push(Object.assign({id:uid("city")},p)); toast("City added."); }
+  persist(); renderManage(); render();
+}
+function saveCounty(){ const name=$("ct_name").value.trim(); if(!name){toast("Name required.");return;}
+  const p={district:$("ct_district").value,courthouse:$("ct_courthouse").value.trim(),prosecutingOrgId:$("ct_org").value,notes:$("ct_notes").value.trim()};
+  if(editingEntity.counties){ Object.assign(editingEntity.counties,p); editingEntity.counties=null; toast("County updated."); }
+  else { if(state.counties.some(c=>c.name.toLowerCase()===name.toLowerCase())){ toast("That county already exists."); return; } state.counties.push(Object.assign({name},p)); toast("County added."); }
+  rebuildCountySelect(); persist(); renderManage(); render();
+}
+function delOrg(id){ const o=orgById(id); const used=state.contacts.filter(c=>c.orgId===id).length;
+  if(confirm(used?("Delete "+o.name+"? "+used+" contact(s) reference it and will become unaffiliated."):("Delete "+o.name+"?"))){
+    state.orgs=state.orgs.filter(x=>x.id!==id); state.contacts.forEach(c=>{if(c.orgId===id)c.orgId="";});
+    state.cities.forEach(c=>{if(c.prosecutingOrgId===id)c.prosecutingOrgId="";}); state.counties.forEach(c=>{if(c.prosecutingOrgId===id)c.prosecutingOrgId="";});
+    if(filters.orgId===id){ filters.orgId=null; if(orgCombo) orgCombo.clear(); } editingEntity.orgs=null; persist(); renderManage(); render(); toast("Organization deleted.");
+  }
+}
+function delCity(id){ const c=state.cities.find(x=>x.id===id);
+  if(confirm("Delete city "+(c?c.name:"")+"? Contacts keep the city name on their record.")){
+    if(c&&filters.locType==="city"&&filters.locValue===c.name){ filters.locValue=null; if(locCombo) locCombo.clear(); }
+    state.cities=state.cities.filter(x=>x.id!==id); editingEntity.cities=null; persist(); renderManage(); render(); toast("City deleted."); } }
+function delCounty(name){ if(confirm("Delete county "+name+"? Contacts keep the county name; district auto-fill for it will stop.")){
+    if(filters.locType==="county"&&filters.locValue===name){ filters.locValue=null; if(locCombo) locCombo.clear(); }
+    state.counties=state.counties.filter(x=>x.name!==name); editingEntity.counties=null; rebuildCountySelect(); persist(); renderManage(); render(); toast("County deleted."); } }
+
+/* ---- Export / Import ---- */
+function exportData(){
+  const blob=new Blob([JSON.stringify({app:"legal-directory",version:1,exported:new Date().toISOString(),data:dataBlob()},null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="legal-directory-"+new Date().toISOString().slice(0,10)+".json"; a.click(); URL.revokeObjectURL(a.href); toast("Exported backup file.");
+}
+function importData(file){ const r=new FileReader();
+  r.onload=()=>{ try{ const p=JSON.parse(r.result); const d=p.data||p; if(!d.contacts||!Array.isArray(d.contacts)) throw 0;
+    if(!confirm("Import will replace your current directory with the file's contents. Continue?")) return;
+    state.contacts=d.contacts; state.orgs=d.orgs||[]; state.cities=d.cities||[]; state.counties=d.counties||[];
+    normalizeState(); rebuildCountySelect();
+    filters.orgId=null; filters.locValue=null; ui.selectedPersonId=null;
+    if(orgCombo) orgCombo.clear(); if(locCombo) locCombo.clear();
+    persist(); render(); toast("Directory imported.");
+  }catch(e){ toast("Couldn’t read that file; make sure it's a Legal Directory export."); } };
+  r.readAsText(file);
+}
+
+/* ---- Connect UI ---- */
+function renderConn(){
+  const b=$("connectBtn");
+  if(!workerBase()){ b.innerHTML='<span class="cdot" style="color:#9AA0A8">●</span>Connect'; return; }
+  if(!conn.online){ b.innerHTML='<span class="cdot" style="color:#E8C98A">●</span>Offline'; return; }
+  if(conn.sync===false){ b.innerHTML='<span class="cdot" style="color:#7FB58A">●</span>AI on'; return; }
+  b.innerHTML='<span class="cdot" style="color:#7FB58A">●</span>Synced';
+}
+function connMsg(t,cls){ const el=$("connectMsg"); el.textContent=t; el.style.color=cls==="err"?"#F0B9C0":cls==="ok"?"#A7D6B0":"var(--muted)"; }
+function connStateMsg(){
+  if(!workerBase()) return ["Not connected. This device uses local storage only.",""];
+  if(!conn.online) return ["Saved here, but the Worker isn't responding right now.",""];
+  if(conn.sync===false) return ["AI is connected. Data is stored on this device; add a KV namespace for cross-device sync.","ok"];
+  return ["Connected. AI and cross-device sync are on.","ok"];
+}
+function openConnect(){
+  $("c_url").value=DEFAULT_WORKER||conn.url||"";
+  $("c_token").value=conn.token||"";
+  const [m,c]=connStateMsg(); connMsg(m,c);
+  open("connectOverlay");
+}
+async function connectGo(){
+  const url=$("c_url").value.trim().replace(/\/+$/,""), token=$("c_token").value.trim();
+  if(!url){ connMsg("Enter your Worker URL.","err"); return; }
+  connMsg("Connecting…","");
+  const prev={...conn}; conn.url=url; conn.token=token; conn.online=false; conn.sync=true;
+  try{
+    const res=await fetch(url+"/health",{headers:authHeaders()});
+    if(!res.ok) throw new Error("HTTP "+res.status);
+    saveConn();
+    state=await loadData(); normalizeState(); rebuildCountySelect();
+    filters.orgId=null; filters.locValue=null; ui.selectedPersonId=null;
+    if(orgCombo) orgCombo.clear(); if(locCombo) locCombo.clear();
+    render(); renderConn();
+    const tail = conn.sync===false ? "AI is on; data stays on this device." : "AI and cross-device sync are on.";
+    connMsg("Connected. "+tail,"ok"); toast(conn.sync===false?"Connected. AI on.":"Connected and synced.");
+  }catch(e){ conn=prev; renderConn(); connMsg("Couldn’t connect; check the URL"+(/(401|unauthorized)/i.test(String(e))?" and passphrase.":"."),"err"); }
+}
+function connectDisc(){ conn={url:"",token:"",online:false,sync:true}; saveConn(); renderConn(); connMsg("Disconnected. Using this device only.","ok"); toast("Disconnected."); }
+
+/* ---- Overlay / toast ---- */
+function open(id){ $(id).classList.add("open"); }
+function close(id){ $(id).classList.remove("open"); }
+let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ---- Events ---- */
+function bind(){
+  $("addBtn").onclick=()=>openContact(null);
+  $("manageBtn").onclick=()=>openManage(ui.activeTab);
+  $("exportBtn").onclick=exportData;
+  $("importBtn").onclick=()=>$("fileInput").click();
+  $("fileInput").onchange=e=>{ if(e.target.files[0]) importData(e.target.files[0]); e.target.value=""; };
+
+  $("firmBtn").onclick=pullFirm;
+  $("firmInput").addEventListener("keydown",e=>{ if(e.key==="Enter") pullFirm(); });
+  $("gmailBtn").onclick=checkGmail;
+
+  $("connectBtn").onclick=openConnect;
+  $("connectGo").onclick=connectGo;
+  $("connectDisc").onclick=connectDisc;
+
+  document.querySelectorAll("#locSeg button").forEach(b=>b.onclick=()=>setLocType(b.dataset.loc));
+
+  $("saveContactBtn").onclick=saveContact;
+  $("deleteContactBtn").onclick=()=>deleteContact(editingContactId);
+  $("f_role").onchange=updateForm;
+  $("f_prosType").onchange=updateForm;
+  $("f_county").onchange=districtHint;
+  $("f_district").onchange=districtHint;
+  $("f_name").oninput=()=>{ if(!editingPhoto) updatePhotoPreview(); };
+  $("photoBtn").onclick=()=>$("photoInput").click();
+  $("photoRemove").onclick=()=>{ editingPhoto=""; updatePhotoPreview(); };
+  $("photoInput").onchange=e=>{ const f=e.target.files[0]; if(!f) return; resizeImage(f,256,d=>{ if(d){ editingPhoto=d; updatePhotoPreview(); } else toast("Couldn’t read that image."); }); e.target.value=""; };
+
+  $("gmailFilter").oninput=renderGmail;
+  $("gmailSelAll").onclick=()=>{ $("gmailList").querySelectorAll("input[type=checkbox]:not(:disabled)").forEach(ch=>ch.checked=true); };
+  $("gmailAddBtn").onclick=gmailAdd;
+
+  $("addCityGo").onclick=addCityGo;
+  $("ac_name").addEventListener("keydown",e=>{ if(e.key==="Enter") addCityGo(); });
+
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>close(b.dataset.close));
+  document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{ if(e.target===o) close(o.id); }));
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") document.querySelectorAll(".overlay.open").forEach(o=>close(o.id)); });
+
+  $("lower").addEventListener("click",e=>{
+    const p=e.target.closest("[data-person]");
+    if(p){ ui.selectedPersonId=p.dataset.person;
+      document.querySelectorAll("#peopleList [data-person]").forEach(el=>el.classList.toggle("sel",el.dataset.person===p.dataset.person));
+      renderDetail(); return; }
+    const ed=e.target.closest("[data-editperson]"); if(ed) return openContact(ed.dataset.editperson);
+    const dl=e.target.closest("[data-delperson]"); if(dl) return deleteContact(dl.dataset.delperson);
+  });
+  $("locCard").addEventListener("click",e=>{
+    if(e.target.closest("[data-editloc]")){ ui.editingLoc=true; renderLocationCard(); return; }
+    if(e.target.closest("[data-cancelloc]")){ ui.editingLoc=false; renderLocationCard(); return; }
+    if(e.target.closest("[data-saveloc]")){ saveLoc(); return; }
+  });
+
+  document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ ui.activeTab=t.dataset.tab; editingEntity={orgs:null,cities:null,counties:null}; renderManage(); });
+  $("manageContent").addEventListener("click",e=>{
+    const t=e.target.closest("button"); if(!t) return;
+    if(t.hasAttribute("data-saveorg")) return saveOrg();
+    if(t.hasAttribute("data-cancelorg")){ editingEntity.orgs=null; return renderManage(); }
+    if(t.hasAttribute("data-savecity")) return saveCity();
+    if(t.hasAttribute("data-cancelcity")){ editingEntity.cities=null; return renderManage(); }
+    if(t.hasAttribute("data-savecounty")) return saveCounty();
+    if(t.hasAttribute("data-cancelcounty")){ editingEntity.counties=null; return renderManage(); }
+    if(t.dataset.eorg){ editingEntity.orgs=orgById(t.dataset.eorg); return renderManage(); }
+    if(t.dataset.dorg) return delOrg(t.dataset.dorg);
+    if(t.dataset.ecity){ editingEntity.cities=state.cities.find(c=>c.id===t.dataset.ecity); return renderManage(); }
+    if(t.dataset.dcity) return delCity(t.dataset.dcity);
+    if(t.dataset.ecounty){ editingEntity.counties=state.counties.find(c=>c.name===t.dataset.ecounty); return renderManage(); }
+    if(t.dataset.dcounty) return delCounty(t.dataset.dcounty);
+  });
+}
+
+init();
+</script>
+
+
+</body></html>
